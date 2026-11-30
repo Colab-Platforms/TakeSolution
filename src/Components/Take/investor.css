@@ -336,3 +336,16 @@
 .tk-inv .inv-cover-sheet em { margin-top: max(12px, 1.1vw); padding: max(9px, .8vw) 6px; font-size: max(7px, .55vw); letter-spacing: .14em; }
 .tk-inv .inv-cover-label { margin-top: max(12px, 1vw); font-size: max(16px, 1.25vw); }
 .tk-inv .inv-cover-logo { font-weight: 500 !important; }
+/* drop-down list: long names wrap onto a second line (no sideways scrollbar) */
+.inv-dd-list { overflow-x: hidden; width: max-content; }
+.inv-dd-list li { white-space: normal; overflow-wrap: anywhere; }
+/* drop-down box text: trimmed to its capital height so it sits exactly in the middle of the box */
+@supports (text-box: trim-both cap alphabetic) {
+  .inv-dd-btn span { padding-top: 0; text-box: trim-both cap alphabetic; }
+  .inv-dd-list li { padding: 13px 12px; }
+  .inv-dd-list li span { text-box: trim-both cap alphabetic; }
+}
+@supports (text-box: trim-both cap alphabetic) {
+  /* keep the tails of g / y / p visible: room below the trimmed text that does not move it */
+  .inv-dd-btn span { padding: .3em 0; margin: -.3em 0; }
+}

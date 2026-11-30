@@ -287,7 +287,7 @@ export default function TakeHome() {
         </div>
       </section>
 
-      <section className="tk-section tk-news">
+      <section className="tk-section tk-news" id="news">
         <div className="tk-head"><h2 data-reveal="up">Latest News.</h2></div>
         <div className="tk-news-list">
           {news.map(([y, tag, t, src, d], k) => (

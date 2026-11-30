@@ -1,5 +1,5 @@
 /* Home-page sections the header can jump to (the id on the section element) */
-export const SECTIONS = ['investors', 'faq'];
+export const SECTIONS = ['investors', 'faq', 'news'];
 
 /* Scroll smoothly to a home-page section; corrects itself once if lazy images moved the page while scrolling */
 export function scrollToSection(id) {
