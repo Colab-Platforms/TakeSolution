@@ -1435,3 +1435,6 @@ html, body { overflow-x: clip !important; }
 .tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist):not(.tk-cta-link) { background: none !important; text-decoration: none; }
 .tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist):not(.tk-cta-link):hover,
 .tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist):not(.tk-cta-link):focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+/* Windows only: footer links one step lighter so they read as Regular, like the design on a Mac */
+html.is-win .tk-foot-col a { font-weight: 300; }

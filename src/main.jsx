@@ -16,6 +16,10 @@ import './assets/responsive.css';
 if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
 if (!window.location.hash) window.scrollTo(0, 0);
 
+// Windows draws Founders Grotesk heavier than macOS / Figma do: mark Windows so the CSS can use the
+// lighter cut there for small text (Mac, iPhone and Android keep the exact design weights)
+if (/Windows/i.test(navigator.userAgentData?.platform || navigator.userAgent)) document.documentElement.classList.add('is-win');
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <CarouselProvider>
