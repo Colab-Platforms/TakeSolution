@@ -349,3 +349,7 @@
   /* keep the tails of g / y / p visible: room below the trimmed text that does not move it */
   .inv-dd-btn span { padding: .3em 0; margin: -.3em 0; }
 }
+
+/* Windows only: drop-down text one step lighter so it reads as Regular (Mac/phones keep the design weights) */
+html.is-win .inv-dd-list li, html.is-win .inv-dd-btn { font-weight: 300; }
+html.is-win .inv-dd-list li.is-sel { font-weight: 400; }
