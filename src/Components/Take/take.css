@@ -1430,3 +1430,8 @@ html, body { overflow-x: clip !important; }
 @media (min-width: 992px) {
   .tk-foot-mark { padding-bottom: max(8px, .55vw) !important; }
 }
+
+/* header menu hover line: under the words only (it used to run under the "•" separator too) */
+.tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist):not(.tk-cta-link) { background: none !important; text-decoration: none; }
+.tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist):not(.tk-cta-link):hover,
+.tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist):not(.tk-cta-link):focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }

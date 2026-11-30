@@ -5,14 +5,14 @@ import './take.css';
 
 const cols = [
   ['Platform', [['TAKE.Health', 'https://www.take.health/'], ['TAKE Store', 'https://shop.take.health/']]],
-  ['Company', [['About', '/about'], ['Technology', '/services'], ['Latest News', '/'], ['Careers', '/contact']]],
+  ['Company', [['About', '/about'], ['Latest News', '/#news'], ['Careers', '/contact']]],
   ['Investors', [['Financial Results', '/investor#financial-results'], ['Annual Reports', '/investor#annual-reports'], ['Governance & Disclosures', '/investor#corporate-governance'], ['Stock Information', '/investor']]],
 ];
 const contact = [
   ['investorrelations@takelimited.com', 'mailto:investorrelations@takelimited.com'],
   ['partners@takelimited.com', 'mailto:partners@takelimited.com'],
-  ['care@takelimited.com', 'mailto:care@takelimited.com'],
-  ['LinkedIn', 'https://www.linkedin.com/'],
+  ['support@takelimited.com', 'mailto:support@takelimited.com'],
+  ['LinkedIn', 'https://in.linkedin.com/company/take-ltd'],
 ];
 
 export default function TakeFooter() {

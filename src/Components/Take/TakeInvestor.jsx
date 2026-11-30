@@ -240,7 +240,7 @@ function DocCard({ title, meta, link, idx = 0 }) {
 const ALL = 'All years';
 
 /* Drop-down in the TAKE style (the browser's own list cannot be styled): rounded list with a soft shadow,
-   the chosen option in blue with a tick. Mouse, touch and keyboard (arrows, Enter, Esc); closes on an outside click. */
+   the chosen option in blue. Mouse, touch and keyboard (arrows, Enter, Esc); closes on an outside click. */
 function Dropdown({ value, options, onChange, label }) {
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0); // highlighted option while the list is open
@@ -286,7 +286,6 @@ function Dropdown({ value, options, onChange, label }) {
               className={`${o.value === value ? 'is-sel' : ''} ${k === hi ? 'is-hi' : ''} ${o.muted ? 'is-muted' : ''}`}
               onPointerEnter={() => setHi(k)} onClick={() => pick(o)}>
               <span>{o.label}</span>
-              {o.value === value && <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
             </li>
           ))}
         </ul>
