@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { jobs } from './careersData';
+import { APPLY_SHEET_URL, jobs } from './careersData';
 import { rise, useRiseUp } from './riseUp';
 import './take.css';
 import './investor.css';
@@ -10,6 +10,29 @@ import './careers.css';
    résumé attached to the careers inbox. The visitor stays on this page and sees the result here. */
 const ENDPOINT = '/api/apply';
 const MAX_MB = 4;
+
+// read the chosen résumé as base64 (for the Google Sheet route)
+const toBase64 = (file) => new Promise((resolve, reject) => {
+  const r = new FileReader();
+  r.onload = () => resolve(String(r.result).split(',')[1] || '');
+  r.onerror = reject;
+  r.readAsDataURL(file);
+});
+
+/* send one application: to the Google Sheet when its address is set, otherwise to the email sender */
+async function sendApplication(form, file) {
+  if (APPLY_SHEET_URL) {
+    const fields = {};
+    new FormData(form).forEach((v, k) => { if (k !== 'attachment') fields[k] = String(v); });
+    const body = JSON.stringify({ ...fields, resume: { name: file.name, type: file.type, data: await toBase64(file) } });
+    // text/plain keeps this a "simple" request, which Google Apps Script accepts from any website
+    const r = await fetch(APPLY_SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+    return r.json().catch(() => ({ ok: false }));
+  }
+  const r = await fetch(ENDPOINT, { method: 'POST', body: new FormData(form) });
+  const data = await r.json().catch(() => ({}));
+  return r.ok ? data : { ...data, ok: false };
+}
 const CODES = [['IND', '+91'], ['UAE', '+971'], ['USA', '+1'], ['GBR', '+44'], ['SGP', '+65'], ['AUS', '+61']];
 
 function Field({ label, required, children, wide, idx = 0 }) {
@@ -44,9 +67,8 @@ export default function TakeApply() {
     if (file.size > MAX_MB * 1024 * 1024) { setError(`Your résumé must be smaller than ${MAX_MB} MB.`); return; }
     setSending(true);
     try {
-      const r = await fetch(ENDPOINT, { method: 'POST', body: new FormData(f) });
-      const data = await r.json().catch(() => ({}));
-      if (r.ok && data.ok) { setSent(true); return; }
+      const data = await sendApplication(f, file);
+      if (data.ok) { setSent(true); return; }
       setError(data.error || 'We could not send your application right now. Please try again in a few minutes.');
     } catch {
       setError('We could not reach the server. Please check your internet connection and try again.');

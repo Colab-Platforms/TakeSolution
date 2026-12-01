@@ -1,11 +1,16 @@
 /* global process, Buffer */
-/* Careers "Apply for a Position" form -> email (Vercel serverless function, POST /api/apply).
+/* Careers "Apply for a Position" form -> HR email (Vercel serverless function).
  *
- * Sends every application, with the résumé attached, through a Gmail account.
- * Set these in Vercel -> Project -> Settings -> Environment Variables:
- *   GMAIL_USER          the Gmail address that sends the email (e.g. businesscommon2025@gmail.com)
- *   GMAIL_APP_PASSWORD  a Google "App Password" for that account (16 letters, not the normal password)
- *   APPLY_TO            optional: where applications go (defaults to GMAIL_USER)
+ * POST /api/apply   (multipart/form-data, sent by the form on /careers/apply)
+ *   fields: Full Name*, Email*, Country Code, Mobile Number*, Location*, Position*, Job Type, Qualification*, Portfolio
+ *   file:   attachment* (PDF or Word, up to 4 MB)
+ *   reply:  { ok: true }  or  { ok: false, error: "message to show the candidate" }
+ *
+ * Every application is emailed, with the résumé attached, to the HR inbox (APPLY_TO, default
+ * businesscommon2025@gmail.com). One sending service must be set in Vercel -> Settings -> Environment Variables:
+ *   RESEND_API_KEY      easiest: an API key from resend.com (sign up there with the HR inbox address)
+ *   or GMAIL_USER + GMAIL_APP_PASSWORD   a Gmail account and its Google "App Password"
+ *   APPLY_TO            optional: a different HR inbox
  */
 import Busboy from 'busboy';
 import nodemailer from 'nodemailer';
@@ -39,10 +44,11 @@ function readForm(req) {
 export default async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false, error: 'Method not allowed' }); }
 
+  const resendKey = process.env.RESEND_API_KEY;
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD;
-  const to = process.env.APPLY_TO || user;
-  if (!user || !pass) return res.status(500).json({ ok: false, error: 'The application email is not set up yet. Please try again later.' });
+  const to = process.env.APPLY_TO || 'businesscommon2025@gmail.com';
+  if (!resendKey && !(user && pass)) return res.status(500).json({ ok: false, error: 'The application email is not set up yet. Please try again later.' });
 
   let form;
   try { form = await readForm(req); } catch { return res.status(400).json({ ok: false, error: 'We could not read the form. Please try again.' }); }
@@ -60,17 +66,40 @@ export default async function handler(req, res) {
   const rows = ORDER.filter((k) => fields[k]).map((k) => `<tr><td style="padding:8px 14px;border:1px solid #e5e7eb;background:#f7f7f8;font-weight:600">${esc(k)}</td><td style="padding:8px 14px;border:1px solid #e5e7eb">${esc(fields[k])}</td></tr>`).join('');
   const text = ORDER.filter((k) => fields[k]).map((k) => `${k}: ${fields[k]}`).join('\n');
 
+  const subject = `Job application: ${role} – ${fields['Full Name']}`;
+  const body = {
+    text: `New job application from the TAKE website\n\n${text}\n\nRésumé attached: ${file.filename}`,
+    html: `<p style="font-family:Arial,sans-serif">New job application from the TAKE website</p><table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${rows}</table><p style="font-family:Arial,sans-serif;font-size:13px;color:#555">Résumé attached: ${esc(file.filename)}</p>`,
+  };
+
   try {
-    const mail = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
-    await mail.sendMail({
-      from: `"TAKE Careers" <${user}>`,
-      to,
-      replyTo: `"${fields['Full Name'].replace(/"/g, '')}" <${fields.Email}>`,
-      subject: `Job application: ${role} – ${fields['Full Name']}`,
-      text: `New job application from the TAKE website\n\n${text}\n\nRésumé attached: ${file.filename}`,
-      html: `<p style="font-family:Arial,sans-serif">New job application from the TAKE website</p><table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${rows}</table><p style="font-family:Arial,sans-serif;font-size:13px;color:#555">Résumé attached: ${esc(file.filename)}</p>`,
-      attachments: [{ filename: file.filename, content: file.content, contentType: file.contentType }],
-    });
+    if (resendKey) {
+      // Resend email API (https://resend.com). Until a company domain is verified there, it sends from
+      // onboarding@resend.dev, and only to the address the Resend account was created with (the HR inbox).
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: process.env.APPLY_FROM || 'TAKE Careers <onboarding@resend.dev>',
+          to: [to],
+          reply_to: fields.Email,
+          subject,
+          ...body,
+          attachments: [{ filename: file.filename, content: file.content.toString('base64') }],
+        }),
+      });
+      if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
+    } else {
+      const mail = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
+      await mail.sendMail({
+        from: `"TAKE Careers" <${user}>`,
+        to,
+        replyTo: `"${fields['Full Name'].replace(/"/g, '')}" <${fields.Email}>`,
+        subject,
+        ...body,
+        attachments: [{ filename: file.filename, content: file.content, contentType: file.contentType }],
+      });
+    }
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('apply: send failed', e?.message);

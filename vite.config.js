@@ -11,7 +11,7 @@ function localApi(mode) {
     configureServer(server) {
       const env = loadEnv(mode, process.cwd(), '');
       server.middlewares.use('/api/apply', async (req, res) => {
-        for (const k of ['GMAIL_USER', 'GMAIL_APP_PASSWORD', 'APPLY_TO']) if (env[k]) process.env[k] = env[k];
+        for (const k of ['RESEND_API_KEY', 'APPLY_FROM', 'GMAIL_USER', 'GMAIL_APP_PASSWORD', 'APPLY_TO']) if (env[k]) process.env[k] = env[k];
         res.status = (code) => { res.statusCode = code; return res; };
         res.json = (body) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(body)); };
         try {
