@@ -44,3 +44,9 @@ export const jobs = [
 ];
 
 export const teams = ['Development', 'Designing', 'Marketing'];
+
+/* Where applications go.
+   Google Sheet: paste the Apps Script "Web app" address here (see tools/careers-apps-script.gs);
+   each application then becomes a row in the sheet and the résumé is saved to Google Drive.
+   Left empty, the form uses the email sender instead (api/apply.js, needs the Gmail App Password in Vercel). */
+export const APPLY_SHEET_URL = '';
