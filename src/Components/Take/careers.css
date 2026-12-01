@@ -1,0 +1,253 @@
+/* ==================================================================
+   Careers page (TAKE design). Shares the hero, title and spacing of the Investors page (investor.css).
+   ================================================================== */
+
+/* hero: "WE'RE HIRING" pill above the title */
+.tk-careers .car-hiring { margin-bottom: max(18px, 1.8vw); }
+.tk-careers .inv-hero h1 { line-height: .98; }
+.tk-careers .inv-hero-side { max-width: max(320px, 30vw); }
+
+/* team filter pills */
+.car-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: max(28px, 2.6vw); }
+.car-filters button { height: max(36px, 2.5vw); padding: 0 max(18px, 1.4vw); border: 1px solid #cfd2d8; border-radius: 999px; background: #fff; color: #333; cursor: pointer; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: max(13px, .97vw); line-height: 1; transition: background .2s, color .2s, border-color .2s; }
+.car-filters button:hover { border-color: #111; color: #111; }
+.car-filters button.is-on { background: #77A2FF; border-color: #77A2FF; color: #fff; }
+@supports (text-box: trim-both cap alphabetic) { .car-filters button { text-box: trim-both cap alphabetic; } }
+
+/* job list */
+.car-jobs { border-top: 1px solid #e6e7eb; }
+.car-job { padding: max(22px, 2vw) 0 max(18px, 1.5vw); border-bottom: 1px solid #e6e7eb; }
+.car-job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.tk-careers .car-job-head h3 { margin: 0; font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: max(20px, 1.9vw); line-height: 1.1; letter-spacing: -0.01em; color: #0d0d0d; }
+.car-apply { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding-top: .2em; color: #111; text-decoration: none; font-size: max(13px, 1vw); font-weight: 500; }
+.car-apply svg { transition: transform .25s ease; }
+.car-apply:hover { color: var(--inv-blue); }
+.car-apply:hover svg { transform: translate(2px, -2px); }
+.car-summary { margin: max(10px, .9vw) 0 max(12px, 1vw); font-size: max(14px, 1.1vw); line-height: 1.4; color: #333; }
+.car-type { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 5px; border: 1px solid #cfd2d8; border-radius: 999px; font-size: max(11px, .8vw); color: #555; }
+.car-type svg { margin-top: -1px; }
+
+/* the full description slides open (height animates from 0 to its natural size) */
+.car-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2, .7, .2, 1); }
+.car-job.is-open .car-more { grid-template-rows: 1fr; }
+.car-more-in { overflow: hidden; }
+.car-more h4 { margin: max(18px, 1.6vw) 0 max(10px, .9vw); font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: max(14px, 1.05vw); color: #111; }
+.car-more ol, .car-more ul { margin: 0; padding-left: 1.3em; font-size: max(13.5px, 1vw); line-height: 1.5; color: #333; }
+.car-more ol li { margin-bottom: max(8px, .7vw); }
+.car-more ul { list-style: none; padding-left: 0; }
+.car-more ul li { position: relative; padding-left: 14px; margin-bottom: 4px; }
+.car-more ul li::before { content: '-'; position: absolute; left: 0; }
+.car-bonus { margin: max(16px, 1.4vw) 0 0; font-size: max(13.5px, 1vw); color: #333; }
+.car-bonus b { font-weight: 500; color: #111; }
+
+.car-toggle { display: inline-flex; align-items: center; gap: 5px; margin-top: max(14px, 1.2vw); padding: 0; border: 0; background: none; color: #444; cursor: pointer; font-size: max(12px, .83vw); }
+.car-toggle:hover { color: #111; }
+.car-empty { padding: max(28px, 2.4vw) 0; color: #8a8f98; font-size: 15px; }
+
+@media (max-width: 575px) {
+  .car-job-head { flex-direction: column; gap: 10px; }
+  .car-filters button { height: 36px; }
+}
+@media (prefers-reduced-motion: reduce), (max-width: 767px) {
+  .car-more { transition: none; }
+}
+/* type pill (Full-Time / Internship): text trimmed to its capital height and centred with the clock icon */
+.car-type { padding: 0 13px; height: max(30px, 2.2vw); gap: 7px; }
+.car-type svg { margin-top: 0; }
+@supports (text-box: trim-both cap alphabetic) { .car-type > span { text-box: trim-both cap alphabetic; } }
+/* list headings: normal line height (the site-wide heading style made them 55px tall) */
+.tk-careers .car-more h4 { line-height: 1.2; margin: max(20px, 1.8vw) 0 max(10px, .8vw); }
+.tk-careers .car-summary, .tk-careers .car-more ol, .tk-careers .car-more ul, .tk-careers .car-bonus { max-width: 1100px; }
+
+/* ---------- open job description (Figma; sizes for the 1440px frame, scaled with the screen) ---------- */
+.tk-careers .car-job-head h3 { font-size: max(22px, 2.36vw); line-height: 1.05; }
+.tk-careers .car-apply { font-weight: 400; font-size: max(14px, 1.32vw); gap: max(10px, 1vw); padding-top: .15em; }
+.tk-careers .car-apply svg { width: max(16px, 1.4vw); height: max(16px, 1.4vw); }
+.tk-careers .car-summary { font-size: max(15px, 1.39vw); line-height: 1.35; margin: max(12px, 1.1vw) 0 max(14px, 1.2vw); }
+.tk-careers .car-more h4 { font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: max(16px, 1.46vw); line-height: 1.2; color: #111; margin: max(26px, 2.5vw) 0 max(14px, 1.3vw); }
+/* both lists: "- " items, tight lines */
+.tk-careers .car-more ul { list-style: none; padding-left: 0; margin: 0; font-size: max(13px, 1.04vw); line-height: 1.6; color: #333; }
+.tk-careers .car-more ul li { margin: 0; padding-left: 0; }
+.tk-careers .car-more ul li::before { content: '- '; position: static; }
+.tk-careers .car-bonus { margin-top: max(18px, 1.7vw); font-size: max(13px, 1.04vw); line-height: 1.3; }
+.tk-careers .car-bonus span { font-size: max(15px, 1.32vw); color: #111; margin-right: .35em; }
+.tk-careers .car-bonus b { font-weight: 500; }
+.tk-careers .car-toggle { margin-top: max(16px, 1.4vw); font-size: max(12px, .9vw); }
+/* type pill a little larger, in proportion with the bigger description text */
+.tk-careers .car-type { height: max(30px, 2.4vw); padding: 0 max(12px, 1vw); font-size: max(12px, .97vw); }
+.tk-careers .car-type svg { width: max(13px, 1vw); height: max(13px, 1vw); }
+
+/* ---------- exact Figma type for the job card (1440px frame; px / 14.4 = vw, small minimums for phones) ---------- */
+.tk-careers .car-summary,
+.tk-careers .car-more ul,
+.tk-careers .car-bonus { font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 300; font-size: max(15px, 1.389vw); letter-spacing: 0; color: #222; }
+/* summary: Light 20px, line-height 100% (one line on desktop; a little room when it wraps on phones) */
+.tk-careers .car-summary { line-height: 1.1; }
+/* lists: Light 20px, lines kept tight like the design */
+.tk-careers .car-more ul { line-height: 1.2; }
+.tk-careers .car-more ul li { margin-bottom: max(4px, .3vw); }
+/* section headings and the "Bonus:" label: Regular 20px */
+.tk-careers .car-more h4,
+.tk-careers .car-bonus span { font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: max(15px, 1.389vw); line-height: 1; letter-spacing: 0; color: #111; }
+.tk-careers .car-bonus { line-height: 1.2; }
+.tk-careers .car-bonus b { font-weight: 400; }
+/* "Show Less" / "Show More": Light 14px */
+.tk-careers .car-toggle { font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 300; font-size: max(12px, .972vw); line-height: 1; color: #222; }
+/* type pill and team filters: Regular 16px, centred on the capitals */
+.tk-careers .car-type,
+.tk-careers .car-filters button { font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: max(13px, 1.111vw); line-height: 1; letter-spacing: 0; }
+@supports (text-box: trim-both cap alphabetic) {
+  .tk-careers .car-toggle { text-box: trim-both cap alphabetic; }
+}
+.tk-careers .car-more ul li { font-weight: 300; }
+
+/* ==================================================================
+   Apply for a Position (dark page, form card). Figma type: section titles Diatype Medium 32px,
+   fields Founders Regular 28px, intro text Founders Regular 18px, Submit Founders Regular 16px,
+   field lines #7C7C7C. Sizes are for the 1440px frame and scale with the screen.
+   ================================================================== */
+.tk-apply { background: #0a0a0b; color: #fff; min-height: 100vh; }
+.apl-wrap { position: relative; padding: max(120px, 10vw) var(--inv-pad) max(80px, 7vw); }
+.apl-wrap::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 70vh; background: radial-gradient(45% 60% at 62% 0%, rgba(58, 82, 170, .5), rgba(20, 30, 70, .15) 50%, rgba(10, 10, 11, 0) 75%); pointer-events: none; }
+.apl-card { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: max(28px, 4vw); max-width: 1240px; margin: 0 auto; padding: max(24px, 2.4vw); background: #1d1d1f; border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px; }
+
+.tk-apply .apl-intro h1 { margin: 0; padding-bottom: max(12px, 1vw); position: relative; font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: max(34px, 4vw); line-height: 1.08; letter-spacing: -0.02em; color: #fff; }
+.apl-intro h1::after { content: ''; position: absolute; left: 0; bottom: 0; width: max(90px, 7vw); height: 2px; background: #5b7cf0; }
+.tk-apply .apl-intro p { margin: max(14px, 1.2vw) 0 0; max-width: 360px; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: max(14px, 1.25vw); line-height: 1.15; color: rgba(255, 255, 255, .7); }
+
+.tk-apply .apl-form h2, .tk-apply .apl-done h2 { margin: 0 0 max(20px, 1.8vw); font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: max(20px, 2.222vw); line-height: 1; letter-spacing: 0; color: #fff; }
+.tk-apply .apl-form h2 + .apl-grid { margin-bottom: max(36px, 3.4vw); }
+.apl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: max(18px, 1.6vw) max(16px, 1.4vw); }
+.apl-field { display: flex; flex-direction: column; gap: max(8px, .7vw); min-width: 0; margin: 0; }
+.apl-field.is-wide { grid-column: 1 / -1; }
+.tk-apply .apl-label { font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: max(14px, 1.25vw); line-height: 1; color: #fff; }
+/* the inputs: no box, just a #7C7C7C line underneath */
+.tk-apply .apl-field input:not([type="file"]), .tk-apply .apl-phone select { width: 100%; min-width: 0; padding: max(8px, .6vw) max(4px, .3vw) max(10px, .8vw); border: 0; border-bottom: 1px solid #7C7C7C; border-radius: 0; background: transparent; color: #fff; outline: none; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: max(16px, 1.944vw); line-height: 1; letter-spacing: 0; transition: border-color .2s; }
+.tk-apply .apl-field input::placeholder { color: #7C7C7C; opacity: 1; }
+.tk-apply .apl-field input:focus, .tk-apply .apl-phone select:focus { border-bottom-color: #fff; }
+.tk-apply .apl-field input:user-invalid { border-bottom-color: #ff7a7a; }
+.apl-phone { display: flex; align-items: flex-end; gap: max(10px, 1vw); }
+.tk-apply .apl-phone select { flex: 0 0 auto; width: auto; padding-right: 26px; appearance: none; -webkit-appearance: none; color: #9a9a9a; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%239a9a9a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 6px center; }
+.tk-apply .apl-phone select option { color: #111; }
+/* résumé: the real file input covers the line, so the whole line opens the file picker */
+.apl-file { position: relative; display: block; padding: max(8px, .6vw) max(4px, .3vw) max(10px, .8vw); border-bottom: 1px solid #7C7C7C; cursor: pointer; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-size: max(16px, 1.944vw); line-height: 1; color: #7C7C7C; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apl-file.has-file { color: #fff; }
+.apl-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.apl-file:focus-within { border-bottom-color: #fff; }
+.apl-hint { font-size: 12px; color: rgba(255, 255, 255, .45); }
+.apl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.apl-error { margin: max(16px, 1.4vw) 0 0; color: #ff8a8a; font-size: 14px; }
+
+/* Submit: white pill, Founders Regular 16px centred on its capitals */
+.tk-apply .apl-submit { display: flex; align-items: center; justify-content: center; width: 100%; height: max(44px, 3.1vw); margin-top: max(28px, 2.6vw); border: 0; border-radius: 999px; background: #fff; color: #111; cursor: pointer; text-decoration: none; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: max(14px, 1.111vw); line-height: 1; transition: background .2s, opacity .2s; }
+.tk-apply .apl-submit:hover { background: #e9ecf5; }
+.tk-apply .apl-submit:disabled { opacity: .6; cursor: wait; }
+@supports (text-box: trim-both cap alphabetic) { .tk-apply .apl-submit { text-box: trim-both cap alphabetic; } }
+.tk-apply .apl-done p { margin: 0; font-size: max(15px, 1.25vw); line-height: 1.4; color: rgba(255, 255, 255, .75); }
+.tk-apply .apl-done .apl-submit { max-width: 280px; }
+
+@media (max-width: 991px) {
+  .apl-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 575px) {
+  .apl-grid { grid-template-columns: 1fr; }
+  .apl-card { padding: 22px 18px; border-radius: 14px; }
+}
+/* placeholders the same size as the typed text (an old site-wide style made them smaller) */
+.tk-apply .apl-field input::placeholder { font-size: inherit !important; font-family: inherit !important; font-weight: 400; line-height: 1; }
+
+/* Apply form: smaller type, with a ceiling so it stays compact on large monitors */
+.tk-apply .apl-intro h1 { font-size: clamp(30px, 3vw, 46px); }
+.tk-apply .apl-intro h1 br + * { white-space: nowrap; }
+.tk-apply .apl-intro p { font-size: clamp(14px, 1.05vw, 16px); line-height: 1.35; }
+.tk-apply .apl-form h2, .tk-apply .apl-done h2 { font-size: clamp(20px, 1.75vw, 26px); margin-bottom: clamp(16px, 1.4vw, 22px); }
+.tk-apply .apl-form h2 + .apl-grid { margin-bottom: clamp(28px, 2.6vw, 40px); }
+.tk-apply .apl-label { font-size: clamp(13px, 1vw, 15px); }
+.tk-apply .apl-field input:not([type="file"]), .tk-apply .apl-phone select, .tk-apply .apl-file { font-size: clamp(15px, 1.3vw, 19px); padding-top: clamp(6px, .5vw, 9px); padding-bottom: clamp(8px, .7vw, 11px); }
+.apl-grid { gap: clamp(16px, 1.4vw, 22px) clamp(14px, 1.3vw, 20px); }
+.apl-field { gap: clamp(6px, .5vw, 8px); }
+.tk-apply .apl-submit { height: clamp(42px, 2.9vw, 48px); font-size: clamp(14px, 1vw, 16px); }
+.apl-card { max-width: 1100px; padding: clamp(22px, 2.2vw, 36px); }
+
+/* ---------- Apply form = the Figma frame (1440px): exact sizes there, never larger on wider screens ---------- */
+.apl-card { max-width: 1280px; padding: clamp(20px, 1.8vw, 26px); grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); gap: clamp(24px, 3.3vw, 48px); border-radius: 22px; }
+.apl-intro { padding: clamp(10px, 1.2vw, 18px) 0 0 clamp(0px, .7vw, 10px); }
+.tk-apply .apl-intro h1 { font-size: clamp(32px, 4.44vw, 64px); line-height: 1.25; padding-bottom: clamp(10px, 1vw, 16px); }
+.apl-intro h1::after { width: clamp(110px, 10vw, 214px); }
+.tk-apply .apl-intro p { margin-top: clamp(16px, 1.6vw, 24px); max-width: 400px; font-size: clamp(14px, 1.25vw, 18px); line-height: 1.2; color: rgba(255, 255, 255, .7); }
+.apl-form { padding: clamp(10px, 1.6vw, 24px) clamp(0px, 2.2vw, 32px) clamp(10px, 1.6vw, 24px) 0; }
+.tk-apply .apl-form h2, .tk-apply .apl-done h2 { font-size: clamp(20px, 2.22vw, 32px); margin-bottom: clamp(24px, 3.4vw, 50px); }
+.tk-apply .apl-form h2 + .apl-grid { margin-bottom: clamp(48px, 6.4vw, 92px); }
+.apl-grid { gap: clamp(20px, 2.2vw, 32px) clamp(16px, 1.7vw, 24px); }
+.apl-field { gap: clamp(10px, 1.2vw, 18px); }
+.tk-apply .apl-label { font-size: clamp(14px, 1.67vw, 24px); line-height: 1; }
+.tk-apply .apl-field input:not([type="file"]), .tk-apply .apl-phone select, .tk-apply .apl-file { font-size: clamp(16px, 1.94vw, 28px); padding: clamp(6px, .6vw, 9px) clamp(6px, .7vw, 10px) clamp(10px, 1.1vw, 16px); }
+.apl-phone { gap: clamp(6px, .6vw, 8px); }
+.tk-apply .apl-submit { height: clamp(44px, 3.4vw, 50px); font-size: clamp(14px, 1.11vw, 16px); margin: clamp(40px, 4.7vw, 68px) 0 0; width: calc(100% + clamp(0px, 3.3vw, 48px)); margin-left: clamp(0px, -1.65vw, -24px); }
+.apl-hint { font-size: clamp(11px, .9vw, 13px); }
+@media (max-width: 991px) {
+  .tk-apply .apl-submit { width: 100%; margin-left: 0; }
+  .apl-form { padding-right: 0; }
+}
+/* Submit: a little wider than the fields, evenly on both sides (as in the design) */
+@media (min-width: 992px) { .tk-apply .apl-submit { margin-left: calc(-1 * clamp(0px, 1.65vw, 24px)); } }
+
+/* ---------- Apply card: frosted glass over the blue glow (as in the design) ---------- */
+.apl-wrap::before { height: 110vh; background: radial-gradient(38% 55% at 80% 14%, rgba(60, 90, 200, .55), rgba(30, 45, 110, .22) 45%, rgba(10, 10, 11, 0) 75%); }
+.apl-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .035) 40%, rgba(255, 255, 255, .02) 100%), rgba(24, 24, 27, .55);
+  -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 30px 80px rgba(0, 0, 0, .45);
+}
+/* narrower left column like the design, so the half-width fields have room for a long email or role */
+@media (min-width: 992px) { .apl-card { grid-template-columns: minmax(0, .62fr) minmax(0, 1fr); } }
+/* text never touches the edge of its line; long values scroll inside the field instead of looking cut */
+.tk-apply .apl-field input:not([type="file"]) { padding-right: clamp(8px, .8vw, 12px); text-overflow: ellipsis; }
+.tk-apply .apl-field input:focus { text-overflow: clip; }
+
+/* ---------- Apply form: calmer type sizes (smaller than before), country code fully visible ---------- */
+.tk-apply .apl-intro h1 { font-size: clamp(30px, 3.6vw, 52px); }
+.tk-apply .apl-intro p { font-size: clamp(13px, 1.1vw, 16px); }
+.tk-apply .apl-form h2, .tk-apply .apl-done h2 { font-size: clamp(19px, 1.9vw, 27px); margin-bottom: clamp(20px, 2.6vw, 36px); }
+.tk-apply .apl-form h2 + .apl-grid { margin-bottom: clamp(40px, 5vw, 70px); }
+.tk-apply .apl-label { font-size: clamp(13px, 1.15vw, 17px); font-weight: 400; }
+.tk-apply .apl-field input:not([type="file"]), .tk-apply .apl-phone select, .tk-apply .apl-file { font-size: clamp(15px, 1.35vw, 20px); font-weight: 400; }
+.tk-apply .apl-field input::placeholder { font-weight: 300; }
+.apl-field { gap: clamp(8px, .9vw, 13px); }
+.apl-grid { gap: clamp(18px, 2vw, 28px) clamp(16px, 1.7vw, 24px); }
+/* country code: wide enough for the longest code ("UAE +971") plus its arrow */
+.tk-apply .apl-phone select { min-width: 8.2em; padding-right: 30px; text-overflow: clip; }
+
+/* ---------- Apply form animations ---------- */
+/* the field's line draws in from the left (in white) while you type in it */
+.tk-apply .apl-field input:not([type="file"]), .tk-apply .apl-phone select, .tk-apply .apl-file {
+  background-image: linear-gradient(#fff, #fff); background-repeat: no-repeat; background-position: left bottom; background-size: 0% 1px;
+  transition: background-size .45s cubic-bezier(.2, .7, .2, 1), border-color .2s, color .2s;
+}
+.tk-apply .apl-phone select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%239a9a9a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"), linear-gradient(#fff, #fff); background-repeat: no-repeat, no-repeat; background-position: right 6px center, left bottom; background-size: 12px 12px, 0% 1px; }
+.tk-apply .apl-field input:not([type="file"]):focus, .tk-apply .apl-file:focus-within { background-size: 100% 1px; border-bottom-color: #7C7C7C; }
+.tk-apply .apl-phone select:focus { background-size: 12px 12px, 100% 1px; border-bottom-color: #7C7C7C; }
+.tk-apply .apl-field:focus-within .apl-label { color: #fff; }
+.tk-apply .apl-label { color: rgba(255, 255, 255, .85); transition: color .2s; }
+/* résumé chosen: the file name slides in */
+.apl-file.has-file span { display: inline-block; animation: aplIn .35s ease-out both; }
+@keyframes aplIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Submit: lifts a little on hover, spinner while sending */
+.tk-apply .apl-submit { transition: transform .25s ease, box-shadow .25s ease, background .2s, opacity .2s; gap: 10px; }
+.tk-apply .apl-submit:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(119, 162, 255, .25); }
+.tk-apply .apl-submit:not(:disabled):active { transform: none; }
+.apl-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(0, 0, 0, .2); border-top-color: #111; animation: aplSpin .7s linear infinite; }
+@keyframes aplSpin { to { transform: rotate(360deg); } }
+/* thank-you: tick draws itself, text rises in */
+.apl-done { animation: aplIn .5s ease-out both; }
+.apl-tick { width: 52px; height: 52px; margin-bottom: 18px; fill: none; stroke: #77A2FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.apl-tick circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: aplDraw .7s ease-out .1s forwards; }
+.apl-tick path { stroke-dasharray: 36; stroke-dashoffset: 36; animation: aplDraw .4s ease-out .7s forwards; }
+@keyframes aplDraw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .apl-tick circle, .apl-tick path { animation: none; stroke-dashoffset: 0; }
+  .apl-done, .apl-file.has-file span { animation: none; }
+}
+/* phones (animations off): show the finished tick straight away */
+@media (max-width: 767px) { .apl-tick circle, .apl-tick path { stroke-dashoffset: 0; } }

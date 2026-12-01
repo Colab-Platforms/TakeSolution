@@ -22,6 +22,8 @@ import BlogSidebar from "../Pages/BlogSidebar";
 import BlogDetails from "../Pages/BlogDetails";
 import Project from "../Pages/Project";
 import Investor from "../Pages/Investor";
+import Careers from "../Pages/Careers";
+import CareersApply from "../Pages/CareersApply";
 import NotFound from "../Pages/NotFound";
 import Funding from "../Pages/Funding";
 
@@ -57,6 +59,14 @@ export const router = createBrowserRouter([
         {
           path: "/investor",
           element: <Investor></Investor>,
+        },
+        {
+          path: "/careers",
+          element: <Careers></Careers>,
+        },
+        {
+          path: "/careers/apply",
+          element: <CareersApply></CareersApply>,
         },           
         {
           path: "/project/project-details",
