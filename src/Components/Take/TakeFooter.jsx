@@ -5,7 +5,7 @@ import './take.css';
 
 const cols = [
   ['Platform', [['TAKE.Health', 'https://www.take.health/'], ['TAKE Store', 'https://shop.take.health/']]],
-  ['Company', [['About', '/about'], ['Latest News', '/#news'], ['Careers', '/contact']]],
+  ['Company', [['About', '/about'], ['Latest News', '/#news'], ['Careers', '/careers']]],
   ['Investors', [['Financial Results', '/investor#financial-results'], ['Annual Reports', '/investor#annual-reports'], ['Governance & Disclosures', '/investor#corporate-governance'], ['Corporate Announcement', '/investor#corporate-announcement']]],
 ];
 const contact = [
