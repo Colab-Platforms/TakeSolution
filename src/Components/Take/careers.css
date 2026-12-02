@@ -251,3 +251,7 @@
 }
 /* phones (animations off): show the finished tick straight away */
 @media (max-width: 767px) { .apl-tick circle, .apl-tick path { stroke-dashoffset: 0; } }
+
+/* "Back to Careers" (after sending): lined up with the text above, label centred in the pill */
+.tk-apply .apl-done .apl-submit { display: inline-block; width: auto; max-width: none; height: auto; margin: clamp(24px, 2.4vw, 36px) 0 0 !important; padding: clamp(15px, 1.15vw, 18px) clamp(30px, 2.6vw, 42px); line-height: 1; text-align: center; }
+@supports (text-box: trim-both cap alphabetic) { .tk-apply .apl-done .apl-submit { text-box: trim-both cap alphabetic; } }
