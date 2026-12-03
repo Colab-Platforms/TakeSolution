@@ -8,10 +8,8 @@ const cols = [
   ['Company', [['About', '/about'], ['Latest News', '/#news'], ['Careers', '/careers']]],
   ['Investors', [['Financial Results', '/investor#financial-results'], ['Annual Reports', '/investor#annual-reports'], ['Governance & Disclosures', '/investor#corporate-governance'], ['Corporate Announcement', '/investor#corporate-announcement']]],
 ];
+// footer "Contact" column: only the company LinkedIn page
 const contact = [
-  ['investorrelations@takelimited.com', 'mailto:investorrelations@takelimited.com'],
-  ['partners@takelimited.com', 'mailto:partners@takelimited.com'],
-  ['support@takelimited.com', 'mailto:support@takelimited.com'],
   ['LinkedIn', 'https://in.linkedin.com/company/take-ltd'],
 ];
 
