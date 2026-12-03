@@ -338,6 +338,13 @@ export const cg_investorGreviance = [
     { title: 'Investor Grievance', link: 'https://res.cloudinary.com/dlmcpmdpn/image/upload/v1794476766/Investor_Grievance_aeb7jz.pdf' },
   ];
 
+/* "Investor Grievance" tab on the Investors page. To add a document, copy one line and change it:
+   title: the name on the card; year: optional (adds a year filter); link: the PDF address
+   (a Cloudinary link, or a file put in public/assets/investordata/investor-grievance/). */
+export const investorGrievance = [
+    { title: 'Investor Grievance', link: 'https://res.cloudinary.com/dlmcpmdpn/image/upload/v1794476766/Investor_Grievance_aeb7jz.pdf' },
+  ];
+
 export const cg_moaAndAoa = [
         { title: 'MOA & AOA', link: '/assets/investordata/corporate-governance/MOAAndAOA/MOA & AOA.pdf' },
 
