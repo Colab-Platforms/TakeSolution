@@ -17,6 +17,7 @@ const TABS = [
   ['disclosure', 'Disclosure'],
   ['board-of-directors', 'Boards of Directors'],
   ['subsidiary-financials', 'Subsidiary Financials'],
+  ['investor-grievance', 'Investor Grievance'],
 ];
 
 // cover artwork per year (Figma), cycled for older years. Shown in grey until the pointer is on the card.
@@ -272,6 +273,7 @@ function DocExplorer({ title, categories, yearLabel = 'Year' }) {
   return (
     <section className="inv-block">
       <Title>{title}</Title>
+      {(categories.length > 1 || years.length > 0) && (
        <form {...rise(1)} className="inv-filters" onSubmit={(e) => { e.preventDefault(); setApplied({ cat, year }); }}>
         {categories.length > 1 && (
           <Dropdown label="Category" value={cat} options={categories.map((c, k) => ({ value: k, label: c.label }))}
@@ -282,6 +284,7 @@ function DocExplorer({ title, categories, yearLabel = 'Year' }) {
         )}
         <button type="submit" className="inv-search">Search</button>
       </form>
+      )}
       {shown.length ? (
         <div className="inv-docs">
           {shown.map((d, k) => (
@@ -441,6 +444,7 @@ export default function TakeInvestor() {
         {tab === 'corporate-announcement' && <YearExplorer title="Corporate Announcement" data={D.corporateAnnouncements} />}
         {tab === 'disclosure' && <YearExplorer title="Disclosure" data={D.disclosures} />}
         {tab === 'board-of-directors' && <Board />}
+        {tab === 'investor-grievance' && <DocExplorer title="Investor Grievance" categories={[{ label: 'Investor Grievance', items: D.investorGrievance }]} />}
         {tab === 'subsidiary-financials' && <DocExplorer title="Subsidiary Financials" categories={[byYear('Subsidiary Financials', { all: D.subsidiaryFinancials })]} />}
       </div>
     </main>
