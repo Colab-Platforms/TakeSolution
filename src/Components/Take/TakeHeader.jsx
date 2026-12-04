@@ -9,6 +9,7 @@ const links = [
   ['TAKE.Shop', 'https://shop.take.health/'],
   ['Investors', '/#investors'],
   ['FAQ', '/#faq'],
+  ['Careers', '/careers'],
 ];
 
 export default function TakeHeader({ embedded = false }) {
@@ -64,9 +65,9 @@ export default function TakeHeader({ embedded = false }) {
           if (h.startsWith('/#')) return <a key={n} href={h} onClick={(e) => goSection(e, h)}>{n}</a>;
           return <Link key={n} to={h} onClick={() => setOpen(false)}>{n}</Link>;
         })}
-        <Link to="/contact" className="tk-waitlist tk-waitlist-menu" onClick={() => setOpen(false)}><em className="tk-wl-text">Join Waitlist</em><span><i className="bi bi-arrow-up-right" /></span></Link>
+        <Link to="/contact" className="tk-waitlist tk-waitlist-menu tk-talk-btn" onClick={() => setOpen(false)}><em className="tk-wl-text">Let’s Talk</em><span><i className="bi bi-arrow-up-right" /></span></Link>
       </nav>
-      <Link to="/contact" className="tk-waitlist tk-waitlist-head"><em className="tk-wl-text">Join Waitlist</em><span><i className="bi bi-arrow-up-right" /></span></Link>
+      <Link to="/contact" className="tk-waitlist tk-waitlist-head tk-talk-btn"><em className="tk-wl-text">Let’s Talk</em><span><i className="bi bi-arrow-up-right" /></span></Link>
       <button className="tk-burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
         <i className={`bi ${open ? 'bi-x' : 'bi-list'}`} />
       </button>

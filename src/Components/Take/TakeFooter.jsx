@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { TAKE_LOGO_PATH, TAKE_LOGO_VIEWBOX } from './takeLogoPath';
 import './take.css';
 
@@ -16,17 +16,6 @@ const contact = [
 export default function TakeFooter() {
   const ref = useRef(null);
   const mark = useRef(null);
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-
-  // Back to top: always the top of the landing page (from any page, on phone and desktop)
-  const backToTop = (e) => {
-    e.preventDefault();
-    if (pathname === '/') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    navigate('/');
-    // wait for the landing page to render, then start it from the very top
-    setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' }), 0);
-  };
 
   // TAKE wordmark video (sky inside the letters): muted for iPhone autoplay, plays only while on screen
   useEffect(() => {
@@ -86,7 +75,6 @@ export default function TakeFooter() {
         <span>© 2026 TAKE Limited · CIN L72100TN2000PLC046338</span>
         <nav>
           <Link to="/">Privacy</Link><Link to="/">Terms</Link><Link to="/">Cookies</Link>
-          <button type="button" onClick={backToTop}>Back to top ↑</button>
         </nav>
       </div>
 

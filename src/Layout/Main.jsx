@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import TakeHeader from '../Components/Take/TakeHeader';
 import TakeFooter from '../Components/Take/TakeFooter';
+import BackToTop from '../Components/Take/BackToTop';
 import { markLeftHome } from '../Components/Take/scrollToSection';
 
 const Main = () => {
@@ -19,6 +20,7 @@ const Main = () => {
             <TakeHeader />
             <Outlet></Outlet>
             <TakeFooter />
+            <BackToTop />
         </div>
     );
 };

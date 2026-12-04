@@ -255,3 +255,39 @@
 /* "Back to Careers" (after sending): lined up with the text above, label centred in the pill */
 .tk-apply .apl-done .apl-submit { display: inline-block; width: auto; max-width: none; height: auto; margin: clamp(24px, 2.4vw, 36px) 0 0 !important; padding: clamp(15px, 1.15vw, 18px) clamp(30px, 2.6vw, 42px); line-height: 1; text-align: center; }
 @supports (text-box: trim-both cap alphabetic) { .tk-apply .apl-done .apl-submit { text-box: trim-both cap alphabetic; } }
+
+/* ---------------- Let's Talk page (/contact): the Apply card, plus the contact links and a message box */
+.tk-talk .apl-intro { display: flex; flex-direction: column; }
+.tk-talk .apl-intro p { max-width: 330px; }
+.talk-links { list-style: none; margin: clamp(26px, 3vw, 44px) 0 0; padding: 0; max-width: 420px; }
+.talk-links li { margin: 0; }
+.tk-talk .talk-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: clamp(14px, 1.35vw, 20px) 2px clamp(12px, 1.1vw, 16px); border-bottom: 1px solid rgba(255, 255, 255, .28); color: rgba(255, 255, 255, .55); text-decoration: none; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; transition: color .2s ease, border-color .2s ease; }
+.tk-talk .talk-links a span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-talk .talk-links a svg { flex: 0 0 auto; transition: transform .25s ease; }
+.tk-talk .talk-links a:hover, .tk-talk .talk-links a:focus-visible { color: #fff; border-bottom-color: rgba(255, 255, 255, .7); }
+.tk-talk .talk-links a:hover svg { transform: translate(2px, -2px); }
+.is-win .tk-talk .talk-links a { font-weight: 300; }
+
+.tk-talk .apl-form h2 + .apl-grid { margin-bottom: 0; }
+.tk-talk .apl-field textarea { width: 100%; min-height: clamp(130px, 13vw, 190px); padding: clamp(10px, 1vw, 14px) clamp(12px, 1.1vw, 16px); border: 1px solid #7C7C7C; border-radius: 6px; background: transparent; color: #fff; resize: vertical; outline: none; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.35; transition: border-color .2s ease; }
+.tk-talk .apl-field textarea::placeholder { color: #7C7C7C; opacity: 1; font-weight: 300; }
+.tk-talk .apl-field textarea:focus { border-color: #fff; }
+.tk-talk .apl-field textarea:user-invalid { border-color: #ff7a7a; }
+.tk-talk .apl-done button.apl-submit { font: inherit; }
+@media (max-width: 991px) { .talk-links { max-width: none; } }
+
+/* phones and tablets: one column (a later desktop rule above had set two columns at every width) */
+@media (max-width: 991px) {
+  .apl-card { grid-template-columns: minmax(0, 1fr); }
+  .apl-intro { padding-left: 0; }
+}
+@media (max-width: 575px) {
+  .apl-grid { grid-template-columns: minmax(0, 1fr); }
+  .apl-card { padding: 22px 18px; border-radius: 14px; }
+  .apl-wrap { padding-left: 16px; padding-right: 16px; }
+}
+
+/* Submit label optically centred: the trim must sit on the text itself, not on the flex button */
+.tk-apply .apl-submit .apl-btn-text { display: inline-block; line-height: 1; }
+@supports (text-box: trim-both cap alphabetic) { .tk-apply .apl-submit .apl-btn-text { text-box: trim-both cap alphabetic; } }
+@supports not (text-box: trim-both cap alphabetic) { .tk-apply .apl-submit .apl-btn-text { padding-top: .14em; } }

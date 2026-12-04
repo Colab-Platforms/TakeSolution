@@ -10,17 +10,20 @@ function localApi(mode) {
     name: 'take-local-api',
     configureServer(server) {
       const env = loadEnv(mode, process.cwd(), '');
-      server.middlewares.use('/api/apply', async (req, res) => {
-        for (const k of ['RESEND_API_KEY', 'APPLY_FROM', 'GMAIL_USER', 'GMAIL_APP_PASSWORD', 'APPLY_TO']) if (env[k]) process.env[k] = env[k];
-        res.status = (code) => { res.statusCode = code; return res; };
-        res.json = (body) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(body)); };
-        try {
-          const { default: handler } = await server.ssrLoadModule('/api/apply.js');
-          await handler(req, res);
-        } catch (e) {
-          res.status(500).json({ ok: false, error: `Local form sender failed: ${e.message}` });
-        }
-      });
+      // the same handlers Vercel runs: /api/apply (careers form) and /api/contact (Let's Talk form)
+      for (const name of ['apply', 'contact']) {
+        server.middlewares.use(`/api/${name}`, async (req, res) => {
+          for (const k of ['RESEND_API_KEY', 'APPLY_FROM', 'GMAIL_USER', 'GMAIL_APP_PASSWORD', 'APPLY_TO', 'CONTACT_TO', 'CONTACT_FROM']) if (env[k]) process.env[k] = env[k];
+          res.status = (code) => { res.statusCode = code; return res; };
+          res.json = (body) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(body)); };
+          try {
+            const { default: handler } = await server.ssrLoadModule(`/api/${name}.js`);
+            await handler(req, res);
+          } catch (e) {
+            res.status(500).json({ ok: false, error: `Local form sender failed: ${e.message}` });
+          }
+        });
+      }
     },
   };
 }
