@@ -129,7 +129,7 @@ export default function TakeApply() {
 
               {error && <p className="apl-error" role="alert">{error}</p>}
               <button type="submit" className={`apl-submit ${sending ? 'is-sending' : ''}`} disabled={sending} {...rise(1)}>
-                {sending && <i className="apl-spin" aria-hidden="true" />}{sending ? 'Sending…' : 'Submit'}
+                {sending && <i className="apl-spin" aria-hidden="true" />}<span className="apl-btn-text">{sending ? 'Sending…' : 'Submit'}</span>
               </button>
             </form>
           )}

@@ -1438,3 +1438,59 @@ html, body { overflow-x: clip !important; }
 
 /* Windows only: footer links one step lighter so they read as Regular, like the design on a Mac */
 html.is-win .tk-foot-col a { font-weight: 300; }
+
+/* ---- header "Let's Talk" button (opens /contact): white pill, black round arrow, as in the design ---- */
+.tk-header-v2 .tk-talk-btn.tk-waitlist-head { display: inline-flex !important; }
+.tk-header-v2 .tk-talk-btn { gap: clamp(10px, .9vw, 14px); padding: 4px 4px 4px clamp(14px, 1.1vw, 18px); background: #fff; color: #111 !important; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 500; font-size: clamp(13px, 1vw, 15px); }
+.tk-header-v2 .tk-talk-btn > span { width: clamp(28px, 2.2vw, 32px); height: clamp(28px, 2.2vw, 32px); background: #111; color: #fff; font-size: clamp(12px, .9vw, 14px); }
+.tk-header-v2 .tk-talk-btn:hover { background: #e9ecf5; }
+@supports (text-box: trim-both cap alphabetic) {
+  .tk-header-v2 .tk-talk-btn .tk-wl-text { padding-top: 0; transform: none; text-box: trim-both cap alphabetic; }
+}
+@media (max-width: 575px) {
+  .tk-header-v2 .tk-talk-btn.tk-waitlist-head { display: none !important; }
+  .tk-header-v2 .tk-talk-btn.tk-waitlist-menu { display: inline-flex !important; }
+}
+/* tablet: the button sits at the right, next to the menu icon */
+@media (min-width: 576px) and (max-width: 991px) {
+  .tk-header-v2 .tk-talk-btn.tk-waitlist-head { margin-left: auto; }
+  .tk-header.tk-header-v2 .tk-burger { margin-left: 16px; }
+}
+/* phone menu: the same white pill (beats the menu's own link styles) */
+.tk-header.tk-header-v2 .tk-nav a.tk-talk-btn { margin-top: 14px; padding: 4px 4px 4px 18px; background: #fff; color: #111 !important; font-size: 15px; opacity: 1; }
+.tk-header.tk-header-v2 .tk-nav a.tk-talk-btn > span { width: 32px; height: 32px; background: #111; color: #fff; }
+
+/* ---- floating back-to-top button (bottom right): white circle, blue scroll-progress ring, blue arrow ---- */
+.tk-totop { position: fixed; right: clamp(16px, 2vw, 32px); bottom: clamp(16px, 2vw, 32px); z-index: 900; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #2D3FE0; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 22px rgba(45, 63, 224, .16), 0 1px 3px rgba(0, 0, 0, .08); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s ease, transform .3s ease, visibility .3s, box-shadow .25s ease; }
+.tk-totop.is-on { opacity: 1; visibility: visible; transform: none; }
+.tk-totop.is-on:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(45, 63, 224, .26), 0 1px 3px rgba(0, 0, 0, .08); }
+.tk-totop:focus-visible { outline: 2px solid #77A2FF; outline-offset: 3px; }
+.tk-totop-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.tk-totop-ring circle { fill: none; stroke-width: 2.5; }
+.tk-totop-track { stroke: #E6EAF5; }
+.tk-totop-bar { stroke: #2D3FE0; stroke-linecap: round; transition: stroke-dashoffset .12s linear; }
+.tk-totop-arrow { position: relative; transition: transform .25s ease; }
+.tk-totop:hover .tk-totop-arrow { transform: translateY(-2px); }
+@media (max-width: 767px) { .tk-totop { width: 46px; height: 46px; } .tk-totop-arrow { width: 16px; height: 16px; } }
+@media (prefers-reduced-motion: reduce) { .tk-totop, .tk-totop-bar, .tk-totop-arrow { transition: none; } }
+
+/* ---- header as in the design: lighter, smaller links (Founders Regular 14px at 1440) and a compact Let's Talk pill ---- */
+@media (min-width: 992px) {
+  .tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist) { font-weight: 400; font-size: clamp(13px, .97vw, 14px); color: rgba(255, 255, 255, .92); }
+  .tk-header-v2 .tk-nav > a:not(.tk-waitlist) + a:not(.tk-waitlist)::before { margin: 0 clamp(10px, .95vw, 14px); font-size: .7em; }
+  .is-win .tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist) { font-weight: 300; }
+  .tk-header-v2 .tk-talk-btn.tk-waitlist-head { margin-left: clamp(16px, 1.6vw, 24px); gap: 10px; padding: 3px 3px 3px 14px; font-size: 14px; font-weight: 400; }
+  .is-win .tk-header-v2 .tk-talk-btn.tk-waitlist-head { font-weight: 400; }
+  .tk-header-v2 .tk-talk-btn.tk-waitlist-head > span { width: 28px; height: 28px; font-size: 12px; }
+}
+/* header links and Let's Talk label: Founders Grotesk Regular 15px (at 1440), line-height 100%, trimmed to cap height */
+@media (min-width: 992px) {
+  .tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist) { font-size: clamp(13px, 1.04vw, 15px); font-weight: 400; font-style: normal; line-height: 1; letter-spacing: 0; }
+  .tk-header-v2 .tk-talk-btn.tk-waitlist-head { font-size: clamp(13px, 1.04vw, 15px); line-height: 1; letter-spacing: 0; }
+}
+@supports (text-box: trim-both cap alphabetic) {
+  @media (min-width: 992px) {
+    .tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist) { padding: 0; top: 0; text-box: trim-both cap alphabetic; }
+  }
+}
+@media (min-width: 992px) { .is-win .tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist) { font-weight: 400; } }

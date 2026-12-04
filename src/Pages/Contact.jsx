@@ -1,17 +1,6 @@
-import BreadCumb from "../Components/Common/BreadCumb";
-import Contact1 from "../Components/Contact/Contact1";
-import Map from "../Components/Map/Map";
+import TakeContact from "../Components/Take/TakeContact";
 
-const Contact = () => {
-    return (
-        <div className="contact-page">
-            <BreadCumb Title="Contact"></BreadCumb>
-            <Contact1></Contact1>
-            <Map></Map>
-        </div>
-    );
-};
+// "Let's Talk" contact page (Contact our team, Join Waitlist ...)
+const Contact = () => <TakeContact />;
 
 export default Contact;
-
-
