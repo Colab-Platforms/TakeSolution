@@ -24,6 +24,8 @@ import Project from "../Pages/Project";
 import Investor from "../Pages/Investor";
 import Careers from "../Pages/Careers";
 import CareersApply from "../Pages/CareersApply";
+import PrivacyPolicy from "../Pages/PrivacyPolicy";
+import TermsOfUse from "../Pages/TermsOfUse";
 import NotFound from "../Pages/NotFound";
 import Funding from "../Pages/Funding";
 
@@ -67,6 +69,14 @@ export const router = createBrowserRouter([
         {
           path: "/careers/apply",
           element: <CareersApply></CareersApply>,
+        },
+        {
+          path: "/privacy-policy",
+          element: <PrivacyPolicy></PrivacyPolicy>,
+        },
+        {
+          path: "/terms-of-use",
+          element: <TermsOfUse></TermsOfUse>,
         },           
         {
           path: "/project/project-details",

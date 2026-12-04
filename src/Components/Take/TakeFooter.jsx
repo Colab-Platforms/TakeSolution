@@ -8,8 +8,11 @@ const cols = [
   ['Company', [['About', '/about'], ['Latest News', '/#news'], ['Careers', '/careers']]],
   ['Investors', [['Financial Results', '/investor#financial-results'], ['Annual Reports', '/investor#annual-reports'], ['Governance & Disclosures', '/investor#corporate-governance'], ['Corporate Announcement', '/investor#corporate-announcement']]],
 ];
-// footer "Contact" column: only the company LinkedIn page
+// footer "Contact" column
 const contact = [
+  ['secretarial@takelimited.com', 'mailto:secretarial@takelimited.com'],
+  ['partners@takelimited.com', 'mailto:partners@takelimited.com'],
+  ['care@takelimited.com', 'mailto:care@takelimited.com'],
   ['LinkedIn', 'https://in.linkedin.com/company/take-ltd'],
 ];
 
@@ -74,7 +77,7 @@ export default function TakeFooter() {
       <div className="tk-foot-legal">
         <span>© 2026 TAKE Limited · CIN L72100TN2000PLC046338</span>
         <nav>
-          <Link to="/">Privacy</Link><Link to="/">Terms</Link><Link to="/">Cookies</Link>
+          <Link to="/privacy-policy">Privacy</Link><Link to="/terms-of-use">Terms</Link><Link to="/privacy-policy#cookies">Cookies</Link>
         </nav>
       </div>
 

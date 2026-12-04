@@ -12,9 +12,9 @@ const CODES = [['IND', '+91'], ['UAE', '+971'], ['USA', '+1'], ['GBR', '+44'], [
 
 // left column links (the design's list), in order
 const LINKS = [
-  ['investorrelations@takelimited.com', 'mailto:investorrelations@takelimited.com'],
-  ['partnership@takelimited.com', 'mailto:partnership@takelimited.com'],
-  ['support@takelimited.com', 'mailto:support@takelimited.com'],
+  ['secretarial@takelimited.com', 'mailto:secretarial@takelimited.com'],
+  ['partners@takelimited.com', 'mailto:partners@takelimited.com'],
+  ['care@takelimited.com', 'mailto:care@takelimited.com'],
   ['LinkedIn', 'https://in.linkedin.com/company/take-ltd'],
   ['Instagram', 'https://www.instagram.com/takehealth_'],
 ];
