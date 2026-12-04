@@ -1,0 +1,22 @@
+/* Privacy Policy and Terms of Use pages */
+.tk-legal { background: #fff; color: #111; }
+.tk-legal .inv-hero h1 { margin: max(14px, 1.4vw) 0 0; font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: clamp(44px, 6.2vw, 96px); line-height: 1; letter-spacing: -0.03em; }
+.tk-legal .lg-sub { margin: clamp(16px, 1.6vw, 24px) 0 0; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.3; color: rgba(255, 255, 255, .75); }
+.tk-legal .lg-sub strong { font-weight: 500; color: #fff; }
+
+.lg-body { max-width: 860px; margin: 0 auto; padding: clamp(40px, 5vw, 80px) var(--inv-pad, 20px) clamp(64px, 7vw, 110px); box-sizing: content-box; }
+.tk-legal .lg-body p, .tk-legal .lg-body li { margin: 0 0 14px; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: #2b2d33; }
+.is-win .tk-legal .lg-body p, .is-win .tk-legal .lg-body li { font-weight: 300; color: #1d1f24; }
+.tk-legal .lg-body strong { font-weight: 500; color: #111; }
+.tk-legal .lg-body a { color: #2D3FE0; text-decoration: none; border-bottom: 1px solid rgba(45, 63, 224, .3); transition: border-color .2s; }
+.tk-legal .lg-body a:hover { border-bottom-color: #2D3FE0; }
+.lg-intro { padding-bottom: clamp(10px, 1vw, 16px); }
+.lg-sec { padding: clamp(24px, 2.4vw, 34px) 0 clamp(8px, .8vw, 12px); border-top: 1px solid #e6e7eb; scroll-margin-top: 100px; }
+.tk-legal .lg-sec h2 { margin: 0 0 clamp(12px, 1.1vw, 16px); font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 500 !important; font-size: clamp(20px, 1.67vw, 24px); line-height: 1.2; letter-spacing: 0; color: #111; }
+.tk-legal .lg-sec ul { list-style: none; margin: 0 0 14px; padding: 0; }
+.tk-legal .lg-sec li { position: relative; margin-bottom: 8px; padding-left: 24px; }
+.tk-legal .lg-sec li::before { content: ''; position: absolute; left: 4px; top: .64em; width: 6px; height: 6px; border-radius: 50%; background: #2D3FE0; }
+.lg-officer { font-style: normal; margin-bottom: 6px; }
+.tk-legal .lg-officer p { margin-bottom: 6px; }
+.tk-legal .lg-other { margin-top: clamp(24px, 2.4vw, 34px); padding-top: clamp(20px, 2vw, 28px); border-top: 1px solid #e6e7eb; font-size: 15px; color: #6b6f78; }
+@media (max-width: 575px) { .lg-body { padding-left: 16px; padding-right: 16px; } }
