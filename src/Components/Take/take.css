@@ -1494,3 +1494,19 @@ html.is-win .tk-foot-col a { font-weight: 300; }
   }
 }
 @media (min-width: 992px) { .is-win .tk-header.tk-header-v2 .tk-nav > a:not(.tk-waitlist) { font-weight: 400; } }
+
+/* ---------------------------------------------------------------- data -> TAKE -> clarity row, matched to the Figma (1920 frame):
+   tile and clarity cards share top and bottom, the three labels sit on one line, cards slide out right beside the tile */
+@media (min-width: 992px) {
+  .tk .tk-flow { align-items: stretch; }
+  .tk .tk-flow-col, .tk .tk-flow-core { display: flex; flex-direction: column; align-items: stretch; }
+  .tk .tk-flow-view { flex: 1; display: flex; align-items: center; padding: 0; }
+  .tk .tk-flow-track, .tk .tk-flow-set { align-items: center; }
+  .tk .tk-flow small, .tk .tk-flow-col > small, .tk .tk-flow-core small { margin: max(16px, 2.75vw) 0 0 !important; font-size: max(12px, .92vw); line-height: 1; }
+  .tk .tk-flow-core { padding: 0 0 0 max(14px, 1.4vw); margin-right: -.5vw; align-items: center; }
+  .tk .tk-core-frame { width: max(150px, 15.7vw); padding: 1.5vw; }
+  .tk .tk-out { width: max(150px, 13.85vw); padding: max(6px, .73vw); }
+  .tk .tk-out-media { aspect-ratio: 1.29; }
+  .tk .tk-out > span { font-size: max(10px, .86vw); padding: max(8px, .9vw) 0 0; }
+  .tk .tk-flow-out .tk-flow-view { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 70%, transparent 100%); }
+}

@@ -149,16 +149,16 @@ export function TakeIntelligence() {
 
 const loop = [
   {
-    icon: 'bi-clock-history tk-flip', when: 'Within Minutes', title: "Meet the body you've never met.",
-    points: ['Your lab report, finally speaking your language', 'Your sleep, heart and meals, read as one story', 'Thirty years of guessing, replaced by one clear picture'],
+    icon: 'bi-clock-history tk-flip', when: 'Understand', title: 'Know Where You Stand.',
+    points: ['Understand your medical reports', 'Discover patterns across your health data', 'Establish your personal health baseline'],
   },
   {
-    icon: 'bi-calendar-date', when: 'Within Days', title: 'Your body starts talking back.',
-    points: ['See how a single meal ripples through your glucose', 'Feed the gaps your data reveals with clinically studied nutrients', 'Every day becomes a signal, not a mystery'],
+    icon: 'bi-calendar-date', when: 'Personalise', title: 'Find What Works for You.',
+    points: ['Receive personalised nutrition suggestions', 'Understand your sleep and recovery', 'Build routines around your health goals.'],
   },
   {
-    icon: 'bi-calendar-event', when: 'Within Months', title: 'Rewrite how you age.',
-    points: ['Watch your markers move from one test to the next', "Make the gap between 40 and 70 a choice you're making", 'More good years, not just more years'],
+    icon: 'bi-calendar-event', when: 'Progress', title: 'Rewrite how you age.',
+    points: ['Track your everyday habits', 'Watch your markers move from one test to the next', 'More good years, not just more years'],
   },
 ];
 
@@ -178,7 +178,7 @@ export function TakeLoop() {
   return (
     <section className="tk-loop tk-loop-blue">
       <video ref={bg} className="tk-loop-video" src={img('loop-bg.mp4')} poster={img('loop-bg.jpg')} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />
-      <h2 data-reveal="up">The Loop That<br />Keeps You Young.</h2>
+      <h2 data-reveal="up">From Information<br />To Action</h2>
       <div className="tk-loop-list">
         {loop.map((r, k) => (
           <div className="tk-loop-row" key={r.when} data-reveal="up" style={{ '--i': k }}>

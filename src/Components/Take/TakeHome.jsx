@@ -1,42 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import BottleRotate from './BottleRotate';
 import useScrollFx from './useScrollFx';
-import { TakeIntelligence, TakeLoop, TakeWalkthrough } from './TakeStory';
+import { TakeIntelligence, TakeLoop } from './TakeStory';
+import { TakeDetails, TakeEcosystem, TakeLabTiles, TakePillars, TakeScience } from './TakeHome2';
 import { TakeHero, TakeWhatIf } from './TakeFirst';
 import { SECTIONS, hasLeftHome, scrollToSection } from './scrollToSection';
 import './take.css';
 
 const img = (n) => `/assets/take/${n}`;
-const apps = [
-  ['app-report.jpg', 'Report Analysis', 'Your biology. Decoded. Upload a lab report and see each value explained in plain words.'],
-  ['app-vault.jpg', 'Medical Vault', 'Your reports and prescriptions, kept private in one place and ready when your doctor asks.'],
-  ['app-nutrition.jpg', 'Nutrition Log', 'Snap your plate and AI food analysis does the counting. Your meals, read beside your markers.'],
-  ['app4.jpg', 'Wearable sync', 'Apple Watch and WHOOP sync directly. Fitbit and others come in through Apple Health or Google Health Connect.'],
-];
-const fuel = [
-  ['berberine-v2-render', 'Liposomal Berberine HCL', '1000mg · 99% pure · with Ceylon cinnamon and chromium. Metabolic support, built for absorption.', 'Know More'],
-  ['magnesium-v2-render', 'Magnesium', '440mg elemental · Quad-Mag Complex: bisglycinate, Aquamin®, Lipoza® and citrate', 'Notify Me'],
-  ['bottle.jpg', 'CoQ-10', 'Everyday cellular energy.', 'Notify Me', true],
-  ['bottle.jpg', 'Coming Soon', '', 'Notify Me', true],
-];
-
-/* bottles that turn 360 degrees on hover: flat label strip + lighting map + label geometry in the photo
-   (Berberine: tools/bottle_label_strip.py, front + back photos; Magnesium: tools/bottle_label_strip_front.py, front only) */
-const spin = {
-  'bottle.jpg': { label: 'bottle-label.jpg', shade: 'bottle-shade.png' },
-  'magnesium.webp': { label: 'magnesium-label.jpg', shade: 'magnesium-shade.png', geometry: { cx: 324.5, r: 264.5, top: 288, bottom: 878, x0: 60, stripWidth: 1662 } },
-};
-
 const markers = ['Cholesterol', 'Triglycerides', 'Non-HDL Cholesterol', 'Total Bilirubin', 'Globulin', 'Fasting Glucose', 'Free T4', 'Progesterone', 'Serum Iron', 'Fibrinogen', 'Vitamin D', 'HbA1c'];
-const labs = [
-  ['lab1.jpg', '01', 'We come to you.', "Book in the TAKE app and pick a slot. We collect your sample at home, so there's no clinic, no queue and no waiting room."],
-  ['lab2-tube.jpg', '02', 'Your body, in plain words.', 'Every marker decoded and set beside your sleep, steps and meals. For the first time, your results make sense next to your life.'],
-  ['lab3.jpg', '03', 'Your next move, clear.', 'What each result means for you, what to change and what to take. Then watch every marker move, test after test.'],
-];
 // member stories (Trusted by leaders): poster on the card, the full video with sound opens on tap
-const videos = [1, 2, 3, 4, 5, 6].map((n) => `members/member${n}`);
+// order on the strip: the newest story (member7) first
+const videos = [7, 1, 2, 3, 4, 5, 6].map((n) => `members/member${n}`);
 const news = [
   ['2015', 'Meta-analysis', 'Effect and safety of berberine in type 2 diabetes, hyperlipidaemia and hypertension', 'Lan J et al. · Journal of Ethnopharmacology', '27 RCTs. Berberine with lifestyle changes lowered glucose and lipid markers more than lifestyle changes alone. Trial quality varied.'],
   ['2012', 'Meta-analysis', 'Berberine in the treatment of type 2 diabetes: a systematic review', 'Dong H et al. · Evid-Based Complement Alternat Med', '14 RCTs. Meaningful reductions in fasting glucose and HbA1c, with few serious side effects.'],
@@ -57,21 +33,6 @@ const faqs = [
 ];
 
 /* Berberine capsules video behind "Health starts with what you take." (muted for iPhone autoplay, plays only while on screen) */
-function CapsuleVideo() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return undefined;
-    v.muted = true;
-    v.setAttribute('muted', '');
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { v.pause(); return undefined; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.05 });
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-  return <video ref={ref} className="tk-feature-vid" src={img('capsule.mp4')} poster={img('capsule-poster.jpg')} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />;
-}
-
 const CloseIcon = () => <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>;
 const ExpandIcon = () => <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
@@ -138,20 +99,6 @@ function MemberCard({ src, on, onPlay, onStop, hidden }) {
   );
 }
 
-/* 360-degree studio render of a bottle (Berberine, Magnesium): turns while the pointer is on it,
-   stops where it is when the pointer leaves. On phones a tap starts / stops it. */
-function ProductSpin({ name, alt }) {
-  const ref = useRef(null);
-  const play = () => { const v = ref.current; if (v) { v.muted = true; v.play().catch(() => {}); } };
-  const stop = () => ref.current?.pause();
-  const toggle = () => { const v = ref.current; if (v) { if (v.paused) play(); else stop(); } };
-  return (
-    <div className="tk-rotate tk-spin" onMouseEnter={play} onMouseLeave={stop} onClick={toggle} role="img" aria-label={alt}>
-      <video ref={ref} src={img(`${name}.mp4`)} poster={img(`${name}.jpg`)} muted loop playsInline preload="metadata" aria-hidden="true" />
-    </div>
-  );
-}
-
 function Faq() {
   const [open, setOpen] = useState(0);
   return (
@@ -197,61 +144,20 @@ export default function TakeHome() {
       <TakeWhatIf />
       <TakeHero />
 
-
+      {/* new home design (Figma "TAKE Limited - Home") from here down */}
+      <TakeEcosystem />
       <TakeIntelligence />
       <TakeLoop />
-      <TakeWalkthrough />
+      <TakeDetails />
+      <TakePillars />
+      <TakeScience />
 
-      <section className="tk-section">
-        <div className="tk-head">
-          <h2 data-reveal="up">TAKE App.</h2>
-          <p data-reveal="up" style={{ '--i': 1 }}>Your health data is only useful if something reads it. TAKE reads every report, every night of sleep and every meal, and puts them into one picture of you.</p>
-        </div>
-        <div className="tk-cards tk-cards-4">
-          {apps.map(([i, t, d], k) => (
-            <article key={t} data-reveal="up" style={{ '--i': k }}><div className="tk-media"><img src={img(i)} alt={t} loading="lazy" /></div><h4>{t}</h4><p>{d}</p></article>
-          ))}
-        </div>
-      </section>
 
-      <section className="tk-feature tk-feature-capsule tk-feature-video">
-        <CapsuleVideo />
-        <div className="tk-feature-copy" data-reveal="left">
-          <h2>Health starts with<br />what you take.</h2>
-          <p>Discover clinically studied nutrients made for your health, and see your progress take shape in the TAKE app.</p>
-          <Link to="/" className="tk-btn tk-btn-ghost">Explore Nutrition</Link>
-        </div>
-      </section>
 
-      <section className="tk-section tk-fuel">
-        <div className="tk-head">
-          <h2 data-reveal="up">Nutrition,<br />Beyond The Plate.</h2>
-        </div>
-        <div className="tk-cards tk-cards-4">
-          {/* the unnamed next product ("Coming Soon") is hidden for now; remove the filter to show it again */}
-          {fuel.filter(([, t]) => t !== 'Coming Soon').map(([i, t, d, a, blur], k) => (
-            <article key={t} data-reveal="up" style={{ '--i': k }}>
-              {/-(spin|render)$/.test(i)
-                ? <ProductSpin name={i} alt={t} />
-                : spin[i]
-                ? (
-                  <div className="tk-soon-wrap">
-                    <BottleRotate src={img(i)} label={img(spin[i].label)} shade={img(spin[i].shade)} geometry={spin[i].geometry} alt={t} disabled={blur} />
-                    {blur && t !== 'Coming Soon' && <span className="tk-soon">Coming Soon</span>}
-                  </div>
-                )
-                : <div className="tk-rotate tk-rotate-static"><img className="tk-rotate-img" src={img(i)} alt={t} loading="lazy" draggable="false" /></div>}
-              {/* the unnamed next product keeps its blurred bottle and Notify Me, without the "Coming Soon" title */}
-              {t !== 'Coming Soon' && <h4>{t}</h4>}{d && <p>{d}</p>}<a href="https://shop.take.health/" target="_blank" rel="noopener noreferrer">{a}</a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="tk-feature tk-feature-light" style={{ '--bg': `url(${img('blood.jpg')})` }}>
+      <section className="tk-feature tk-feature-light tk-feature-flush" style={{ '--bg': `url(${img('blood.jpg')})` }}>
         <div className="tk-feature-bg" data-parallax aria-hidden="true" />
         <div className="tk-feature-copy tk-blood-copy" data-reveal="blood">
-          <h2><span><span>Your blood knows</span></span><span><span>{"things you don't. Yet."}</span></span></h2>
+          <h2><span><span>Beneath the Surface.</span></span><span><span>Beyond the Numbers.</span></span></h2>
           <p>One blood draw that reads your heart, metabolism, hormones and nutrients, with a clear next step for each result.</p>
           <Link to="/contact" className="tk-btn tk-btn-dark">Join the waitlist</Link>
         </div>
@@ -262,21 +168,12 @@ export default function TakeHome() {
         </div>
       </div>
 
-      <section className="tk-section">
-        <div className="tk-head">
-          <h2 data-reveal="up">Biomarkers And Labs.</h2>
-        </div>
-        <div className="tk-cards tk-cards-3">
-          {labs.map(([i, n, t, d], k) => (
-            <article key={n} data-reveal="up" style={{ '--i': k }}><div className="tk-media"><img src={img(i)} alt={t} loading="lazy" /></div><small>{n}</small><h4>{t}</h4><p>{d}</p></article>
-          ))}
-        </div>
-      </section>
+      <TakeLabTiles />
 
       <section className="tk-trust">
         <div className="tk-trust-head">
-          <h2 data-reveal="up"><span>Trusted by leaders</span>8000+ Users</h2>
-          <p data-reveal="up" style={{ '--i': 1 }}>Learn why professionals trust our solutions to complete their customer journeys.</p>
+          <h2 data-reveal="up"><span>Real People</span>Personal Progress</h2>
+          <p data-reveal="up" style={{ '--i': 1 }}>Discover how people are making sense of their health, building everyday routines and making more informed decisions with TAKE.</p>
         </div>
         <div className="tk-videos" data-reveal="fade">
           <div className={`tk-videos-track ${playing >= 0 ? 'is-paused' : ''}`}>
