@@ -1,0 +1,439 @@
+/* ================= New home page sections (Figma "TAKE Limited - Home"), sizes at a 1440 frame =================
+   Headings: ABC Diatype Expanded 500. Body: Founders Grotesk. Sizes grow with the screen and stop at the design size. */
+
+.tk .h2-btn-line, .tk .h2-btn-glass { display: inline-flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); padding: 5px 5px 5px clamp(20px, 2vw, 32px); border-radius: 999px; text-decoration: none; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: clamp(15px, 1.25vw, 20px); line-height: 1; transition: transform .3s ease, background-color .3s ease, box-shadow .3s ease; }
+.tk .h2-btn-line i, .tk .h2-btn-glass i { display: grid; place-items: center; width: clamp(38px, 3.1vw, 48px); height: clamp(38px, 3.1vw, 48px); border-radius: 50%; transition: transform .3s ease; font-style: normal; }
+.tk .h2-btn-line:hover, .tk .h2-btn-glass:hover { transform: translateY(-2px); }
+.tk .h2-btn-line:hover i, .tk .h2-btn-glass:hover i { transform: rotate(45deg); }
+@supports (text-box: trim-both cap alphabetic) { .tk .h2-btn-line > span, .tk .h2-btn-glass > span { text-box: trim-both cap alphabetic; } }
+
+/* ---------- Engineering The Future Of Human Health ---------- */
+.tk .h2-eco { position: relative; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); align-items: center; gap: 2vw; min-height: clamp(560px, 56vw, 860px); padding: clamp(48px, 4vw, 72px) 0 clamp(48px, 4vw, 72px) var(--gut); background: linear-gradient(180deg, #ffffff 0%, #f1f6fd 45%, #e7f0fb 100%); color: #0d0d0d; overflow: hidden; }
+.tk .h2-eco h2 { margin: 0; font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: clamp(34px, 3.9vw, 72px); line-height: 1.12; letter-spacing: -0.035em; color: #0d0d0d; }
+.tk .h2-eco p { margin: clamp(22px, 2.6vw, 44px) 0 0; max-width: 640px; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: clamp(15px, 1.25vw, 20px); line-height: 1.3; color: #1d1f24; }
+.tk .h2-eco .h2-btn-line { margin-top: clamp(40px, 9vw, 150px); border: 2px solid #3346e6; color: #3346e6; background: rgba(255, 255, 255, .4); }
+.tk .h2-eco .h2-btn-line i { background: #3346e6; color: #fff; }
+.tk .h2-eco .h2-btn-line:hover { background: #fff; box-shadow: 0 10px 28px rgba(51, 70, 230, .16); }
+.tk .h2-eco-art { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; }
+.tk .h2-eco-art img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%); mask-image: linear-gradient(90deg, transparent 0, #000 7%); }
+@media (max-width: 991px) {
+  .tk .h2-eco { grid-template-columns: 1fr; padding: 64px 0 40px; gap: 36px; }
+  .tk .h2-eco-copy { padding: 0 var(--gut); }
+  .tk .h2-eco .h2-btn-line { margin-top: 32px; }
+  .tk .h2-eco-art img { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ---------- Your Health. One Intelligence. ---------- */
+.tk .h2-one { position: relative; overflow: hidden; background: #8fa5c9; }
+.tk .h2-one img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.tk .h2-one h2 { position: absolute; left: var(--gut); top: clamp(36px, 5.6vw, 110px); margin: 0; font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: clamp(34px, 4.7vw, 88px); line-height: 1.06; letter-spacing: -0.04em; color: #fff; text-shadow: 0 2px 30px rgba(20, 40, 90, .18); }
+@media (max-width: 767px) {
+  .tk .h2-one img { aspect-ratio: 4 / 5; object-position: 50% 60%; }
+  .tk .h2-one h2 { top: 32px; }
+}
+
+/* ---------- Intelligence In Every Detail ---------- */
+.tk .h2-detail { position: relative; overflow: hidden; padding: clamp(56px, 4.8vw, 96px) 0 clamp(56px, 4.8vw, 96px); color: #fff;
+  background: radial-gradient(60% 80% at 10% 20%, #21809f 0%, rgba(33, 128, 159, 0) 70%), radial-gradient(55% 75% at 70% 60%, #2a0e5c 0%, rgba(42, 14, 92, 0) 70%), radial-gradient(50% 70% at 95% 10%, #1e3a7a 0%, rgba(30, 58, 122, 0) 70%), linear-gradient(120deg, #1d6b93 0%, #23336f 55%, #241a5c 100%); }
+.tk .h2-detail h2 { margin: 0 var(--gut) clamp(32px, 3.4vw, 64px); padding-left: clamp(0px, 2.6vw, 84px); font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: clamp(34px, 3.9vw, 72px); line-height: 1.12; letter-spacing: -0.035em; color: #fff; }
+.tk .h2-detail-track { display: flex; gap: clamp(16px, 3.3vw, 64px); overflow-x: auto; padding: 4px var(--gut) 8px calc(var(--gut) + clamp(0px, 2.6vw, 84px)); scroll-snap-type: x mandatory; scrollbar-width: none; }
+.tk .h2-detail-track::-webkit-scrollbar { display: none; }
+.tk .h2-card { position: relative; flex: 0 0 clamp(260px, 23.8vw, 456px); aspect-ratio: 456 / 616; scroll-snap-align: start; overflow: hidden; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .24); outline: none; cursor: default;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .06) 46%, rgba(18, 28, 110, .55) 100%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.tk .h2-card:focus-visible { border-color: #fff; }
+.tk .h2-card-grid { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .12)) 50% 0 / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .12)) 0 50% / 100% 1px no-repeat; }
+.tk .h2-card-grid::after { content: ''; position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid rgba(255, 255, 255, .1); border-radius: 50%; }
+.tk .h2-card-n { position: absolute; left: 7%; top: 5.5%; font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 400; font-size: clamp(28px, 2.5vw, 48px); line-height: 1; color: #fff; }
+.tk .h2-card-art { position: absolute; left: 0; right: 0; top: 15%; height: 50%; display: grid; place-items: center; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.tk .h2-card[data-on] .h2-card-art { transform: translateY(-9%); }
+.tk .h2-card-art img { display: block; max-width: 70%; max-height: 100%; object-fit: contain; }
+.tk .h2-card-art .h2-art-score { max-width: 62%; }
+.tk .h2-card-art .h2-art-cells { max-width: 82%; }
+.tk .h2-card-art .h2-art-coach { max-width: 62%; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+.tk .h2-art-fruit { position: relative; display: block; width: 50%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #d4f0ff 0%, #78c4f0 22%, #3b95dc 55%, #1d5cb4 85%, #17468f 100%); box-shadow: inset -12px -16px 30px rgba(10, 30, 90, .35), 0 20px 40px rgba(0, 0, 0, .18); }
+.tk .h2-art-fruit i { position: absolute; left: 52%; top: -9%; width: 26%; height: 16%; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #8ff0c4, #2fb48a); transform: rotate(-18deg); }
+.tk .h2-card-text { position: absolute; left: 7%; right: 7%; bottom: 7%; transform: translateY(var(--drop, 0)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.tk .h2-card h3 { margin: 0; font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: clamp(24px, 2.4vw, 46px); line-height: 1.4; letter-spacing: 0; color: #fff; }
+.tk .h2-card p { margin: clamp(10px, 1vw, 18px) 0 0; max-height: 0; opacity: 0; overflow: hidden; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: clamp(14px, 1.04vw, 20px); line-height: 1.55; color: #fff; transition: max-height .6s ease, opacity .45s ease .1s; }
+.tk .h2-card[data-on] p { max-height: 8em; opacity: 1; }
+@media (hover: none) { .tk .h2-card p { max-height: 8em; opacity: 1; } .tk .h2-card .h2-card-art { transform: translateY(-9%); } }
+
+/* ---------- Know Your Body · Understand Your Data · Support Your Day ---------- */
+.tk .h2-strip { overflow: hidden; background: #0a0d18; border-top: 1px solid rgba(255, 255, 255, .7); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.tk .h2-strip-track { display: flex; width: max-content; animation: h2Marq 46s linear infinite; }
+.tk .h2-strip span { display: inline-flex; align-items: center; padding: clamp(20px, 2.2vw, 32px) 0; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400; font-size: clamp(15px, 1.25vw, 22px); line-height: 1; color: rgba(255, 255, 255, .78); white-space: nowrap; }
+.tk .h2-strip span::after { content: '•'; margin: 0 clamp(36px, 4vw, 76px); font-size: .7em; color: rgba(255, 255, 255, .35); }
+@keyframes h2Marq { to { transform: translateX(-50%); } }
+@media (max-width: 767px) { .tk .h2-strip > .h2-strip-track.h2-strip-track:not(#x) { animation: h2Marq 40s linear infinite !important; } }
+@media (prefers-reduced-motion: reduce) { .tk .h2-strip > .h2-strip-track.h2-strip-track:not(#x) { animation: none !important; } }
+
+/* ---------- The Science of What You TAKE ---------- */
+.tk .h2-sci { position: relative; overflow: hidden; color: #fff; min-height: clamp(640px, 47vw, 905px); isolation: isolate; }
+.tk .h2-sci-bg { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1.1s ease; }
+.tk .h2-sci-bg.is-on { opacity: 1; }
+.tk .h2-sci-bg-magnesium { background: radial-gradient(70% 90% at 20% 100%, #8db8c6 0%, rgba(141, 184, 198, 0) 70%), linear-gradient(180deg, #2e4866 0%, #557891 38%, #86aebd 75%, #8fb8c4 100%); }
+.tk .h2-sci-bg-berberine { background: radial-gradient(70% 90% at 15% 10%, #ad1046 0%, rgba(173, 16, 70, 0) 70%), linear-gradient(160deg, #a20f42 0%, #8a0c39 45%, #6a0a2c 100%); }
+.tk .h2-sci-in { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); min-height: inherit; padding: 0 var(--gut) 0 calc(var(--gut) + clamp(0px, 3.6vw, 136px)); }
+.tk .h2-sci-copy { align-self: center; padding: clamp(56px, 6vw, 120px) 0; }
+.tk .h2-sci-copy small { display: block; margin-bottom: clamp(28px, 3vw, 52px); font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 500; font-size: clamp(13px, .9vw, 16px); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+.tk .h2-sci-fade { animation: h2Fade .7s ease both; }
+@keyframes h2Fade { from { opacity: 0; transform: translateY(8px); } }
+.tk .h2-sci-copy h2 { margin: 0; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 300 !important; font-size: clamp(42px, 4.2vw, 80px); line-height: 1.02; letter-spacing: -0.02em; color: #fff; }
+.tk .h2-sci-copy > p:not(.h2-sci-rate) { margin: clamp(28px, 3vw, 56px) 0 0; max-width: 500px; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 300; font-size: clamp(16px, 1.15vw, 22px); line-height: 1.5; color: rgba(255, 255, 255, .92); }
+.tk .h2-btn-glass { margin-top: clamp(28px, 2.6vw, 44px); color: #fff; border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 300; }
+.tk .h2-btn-glass i { border: 1px solid rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .12); }
+.tk .h2-btn-glass:hover { background: rgba(255, 255, 255, .24); }
+.tk .h2-sci-rate { margin: clamp(26px, 2.4vw, 40px) 0 0; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 300; font-size: clamp(15px, 1.15vw, 22px); color: rgba(255, 255, 255, .92); }
+.tk .h2-sci-rate span { margin-right: 10px; color: #f6c64a; letter-spacing: 2px; }
+.tk .h2-sci-dots { display: flex; gap: 8px; margin-top: clamp(26px, 2.4vw, 40px); }
+.tk .h2-sci-dots button { width: 28px; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgba(255, 255, 255, .35); cursor: pointer; transition: background .3s, width .3s; }
+.tk .h2-sci-dots button.is-on { width: 44px; background: #fff; }
+
+.tk .h2-sci-stage { position: relative; }
+.tk .h2-sci-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility .9s; }
+.tk .h2-sci-slide.is-on { opacity: 1; visibility: visible; }
+.tk .h2-sci-bottle { position: absolute; left: 41%; top: 2%; width: clamp(240px, 22vw, 420px); height: auto; transform: rotate(15deg) translateY(16px); transform-origin: 50% 60%; filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .28)); transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.tk .h2-sci-slide.is-on .h2-sci-bottle { transform: rotate(15deg); }
+.tk .h2-sci-points, .tk .h2-sci-card { -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); background: linear-gradient(160deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .08)); border: 1px solid rgba(255, 255, 255, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
+.tk .h2-sci-points { position: absolute; left: 0; top: 36.5%; z-index: 1; width: clamp(260px, 21vw, 400px); margin: 0; padding: clamp(20px, 1.7vw, 32px); padding-right: clamp(40px, 5vw, 100px); list-style: none; border-radius: 14px; }
+.tk .h2-sci-points li { display: flex; align-items: center; gap: 14px; font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 300; font-size: clamp(15px, 1.15vw, 22px); line-height: 1.2; color: #fff; white-space: nowrap; }
+.tk .h2-sci-points li + li { margin-top: clamp(12px, 1.2vw, 22px); }
+.tk .h2-sci-card { position: absolute; right: 0; bottom: 0; z-index: 2; width: clamp(320px, 27.5vw, 528px); padding: clamp(18px, 1.7vw, 32px); border-bottom: 0; border-radius: 14px 14px 0 0; color: #fff; }
+.is-magnesium .h2-sci-card h3 { color: #2f5aa0; }
+.tk .h2-sci-card-top { display: flex; align-items: center; justify-content: space-between; }
+.tk .h2-sci-card small { font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 500; font-size: clamp(12px, .8vw, 15px); letter-spacing: .06em; text-transform: uppercase; }
+.tk .h2-sci-pure { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .55); font-size: clamp(12px, .8vw, 15px); }
+.is-magnesium .h2-sci-pure { background: rgba(225, 245, 210, .85); color: #3b6b28; border-color: rgba(120, 170, 90, .5); }
+.tk .h2-sci-pure svg { width: 15px; height: 15px; }
+.tk .h2-sci-card h3 { margin: clamp(8px, .8vw, 14px) 0 clamp(10px, 1vw, 16px); font-family: 'Founders Grotesk', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400 !important; font-size: clamp(20px, 1.6vw, 30px); line-height: 1.1; color: #fff; }
+.tk .h2-sci-active { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, .25); font-size: clamp(12px, .85vw, 15px); }
+.is-magnesium .h2-sci-active { background: rgba(255, 255, 255, .75); color: #2f5aa0; border: 1px solid rgba(47, 90, 160, .3); }
+.tk .h2-sci-active i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tk .h2-sci-card dl { margin: clamp(14px, 1.4vw, 24px) 0 0; }
+.tk .h2-sci-card dl div { display: flex; justify-content: space-between; gap: 12px; padding: clamp(6px, .6vw, 10px) 0; font-size: clamp(13px, .95vw, 16px); }
+.tk .h2-sci-card dt { font-weight: 300; color: rgba(255, 255, 255, .85); }
+.tk .h2-sci-card dd { margin: 0; text-align: right; color: #fff; }
+.tk .h2-sci-bar { position: relative; height: 4px; margin: clamp(14px, 1.4vw, 24px) 0 clamp(12px, 1.2vw, 20px); border-top: 1px solid rgba(255, 255, 255, .25); padding-top: clamp(14px, 1.4vw, 24px); box-sizing: content-box; }
+.tk .h2-sci-bar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .85); }
+.tk .h2-sci-bar i { position: absolute; left: 0; bottom: 0; height: 4px; width: 33%; border-radius: 2px; background: linear-gradient(90deg, #8fb6ea, #3d6fc4); }
+.is-berberine .h2-sci-bar i { background: linear-gradient(90deg, #f3b0c4, #c2185b); }
+.tk .h2-sci-steps { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; font-size: clamp(12px, .85vw, 15px); }
+.tk .h2-sci-steps li { display: flex; flex-direction: column; gap: 6px; color: #fff; }
+.tk .h2-sci-steps li:nth-child(2) { align-items: center; } .tk .h2-sci-steps li:last-child { align-items: flex-end; }
+.tk .h2-sci-steps span { position: relative; color: rgba(255, 255, 255, .78); font-weight: 300; }
+.tk .h2-sci-steps li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #2f5aa0; margin-bottom: 6px; }
+.is-berberine .h2-sci-steps li::before { background: #fff; }
+@media (max-width: 991px) {
+  .tk .h2-sci-in { grid-template-columns: 1fr; padding: 0 var(--gut); }
+  .tk .h2-sci-copy { padding: 64px 0 24px; }
+  .tk .h2-sci-stage { min-height: 640px; }
+  .tk .h2-sci-bottle { left: auto; right: 4%; top: 0; width: 46%; max-width: 300px; }
+  .tk .h2-sci-points { top: 18%; width: auto; padding-right: 22px; }
+  .tk .h2-sci-card { left: 0; width: auto; }
+}
+@media (max-width: 575px) {
+  .tk .h2-sci-stage { min-height: 600px; }
+  .tk .h2-sci-points { top: 33%; }
+  .tk .h2-sci-points li { font-size: 14px; }
+}
+
+/* ---------- Biomarkers And Labs (picture tiles, edge to edge) ---------- */
+.tk .h2-labs { background: #fff; padding: clamp(56px, 4.6vw, 88px) 0 clamp(48px, 3.6vw, 70px); }
+.tk .h2-labs h2 { margin: 0 var(--gut) clamp(36px, 4.4vw, 84px); font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: clamp(36px, 4.94vw, 96px); line-height: 1; letter-spacing: -0.035em; color: #0d0d0d; }
+.tk .h2-labs-row { display: flex; gap: 6px; height: clamp(260px, 22.7vw, 436px); overflow-x: auto; scrollbar-width: none; }
+.tk .h2-labs-row::-webkit-scrollbar { display: none; }
+.tk .h2-labs-row figure { flex: var(--r) 0 calc(var(--r) * clamp(260px, 22.7vw, 436px)); margin: 0; overflow: hidden; }
+.tk .h2-labs-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.tk .h2-labs-row figure:hover img { transform: scale(1.04); }
+@media (min-width: 992px) { .tk .h2-labs-row { overflow: hidden; } .tk .h2-labs-row figure { flex: var(--r) 1 0; min-width: 0; } }
+
+/* ---------- fixes after comparing with the design at 1440 ---------- */
+.tk .h2-eco { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+.tk .h2-eco h2 { font-size: clamp(32px, 3.6vw, 72px); white-space: nowrap; }
+.tk .h2-eco p { max-width: 33em; }
+@media (max-width: 991px) { .tk .h2-eco h2 { white-space: normal; } }
+
+.tk .h2-card-art .h2-art-scorebox { position: relative; display: grid; place-items: center; width: 62%; }
+.tk .h2-card-art .h2-art-scorebox img { max-width: 100%; }
+.tk .h2-art-scorebox b { position: absolute; font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500; font-size: clamp(22px, 2.1vw, 40px); line-height: 1; color: #fff; text-shadow: 0 2px 10px rgba(10, 30, 80, .35); }
+
+/* product slide: bottle above the points card, protocol card on top; card sized like the design */
+.tk .h2-sci-bottle { z-index: 2; }
+.tk .h2-sci-card { z-index: 3; width: clamp(300px, 27.5vw, 528px); padding: clamp(16px, 1.7vw, 32px) clamp(18px, 1.7vw, 32px) clamp(12px, 1.2vw, 22px); }
+.tk .h2-sci-card small { font-size: clamp(11px, .78vw, 15px); }
+.tk .h2-sci-pure { padding: clamp(4px, .3vw, 6px) clamp(8px, .6vw, 12px); font-size: clamp(11px, .78vw, 15px); }
+.tk .h2-sci-card h3 { font-size: clamp(18px, 1.56vw, 30px); margin: clamp(4px, .5vw, 10px) 0 clamp(8px, .7vw, 14px); }
+.tk .h2-sci-active { padding: clamp(3px, .3vw, 6px) clamp(9px, .7vw, 13px); font-size: clamp(11px, .78vw, 15px); }
+.tk .h2-sci-card dl { margin-top: clamp(10px, 1vw, 20px); }
+.tk .h2-sci-card dl div { padding: clamp(4px, .45vw, 9px) 0; font-size: clamp(12px, .83vw, 16px); }
+.tk .h2-sci-bar { margin: clamp(10px, .9vw, 18px) 0 clamp(8px, .8vw, 16px); padding-top: clamp(10px, .9vw, 18px); }
+.tk .h2-sci-steps { font-size: clamp(11px, .73vw, 14px); }
+.tk .h2-sci-steps li { gap: 4px; }
+.tk .h2-sci-steps li::before { margin-bottom: 4px; }
+.tk .h2-sci-points { width: clamp(250px, 19.8vw, 380px); }
+.tk .h2-sci-points li { font-size: clamp(14px, 1.15vw, 22px); }
+.tk .h2-sci-card, .tk .h2-sci-card * { line-height: 1.25; }
+.tk .h2-sci-points li, .tk .h2-sci-copy small { line-height: 1.2; }
+@media (max-width: 991px) {
+  .tk .h2-eco { grid-template-columns: minmax(0, 1fr); }
+  .tk .h2-eco h2 { font-size: clamp(32px, 7vw, 52px); }
+}
+@media (max-width: 767px) {
+  .tk .h2-one h2 { top: 84px; }
+  .tk .h2-sci-stage { min-height: 720px; }
+  .tk .h2-sci-bottle { top: 0; right: 2%; width: 54%; }
+  .tk .h2-sci-points { top: 300px; right: auto; }
+}
+
+/* ---------------------------------------------------------------- Engineering collage, built in layers from the Figma exports
+   (stage = 1118 x 1125 in the Figma frame; everything is placed in cqw so the whole collage scales as one piece) */
+.tk .h2-eco { grid-template-columns: minmax(0, 1fr) 58.4vw; gap: 0; min-height: 0; padding: 2.7vw 0 4vw var(--gut); align-items: center; }
+.tk .h2-eco-copy { padding: 8vw 2vw 0 0; }
+.tk .h2-eco-art { display: block; align-self: start; }
+.tk .h2-eco-art img { -webkit-mask-image: none; mask-image: none; }
+.tk .h2-eco-stage { position: relative; width: 100%; aspect-ratio: 1118 / 1125; container-type: inline-size; }
+.tk .h2-eco-stage > img { position: absolute; display: block; height: auto; max-width: none; }
+.tk .h2-eco-stage > img.h2-eco-tank { left: 50.45cqw; top: 4.65cqw; width: 49.55cqw; z-index: 1; }
+.tk .h2-eco-stage > img.h2-eco-cap { left: 0; top: 58.68cqw; width: 36.76cqw; z-index: 1; }
+.tk .h2-eco-stage > img.h2-eco-phone { left: 28.35cqw; top: 23.97cqw; width: 45.97cqw; z-index: 3; filter: drop-shadow(0 2cqw 4cqw rgba(30, 50, 120, .12)); }
+
+.tk .h2-eco-doc, .tk .h2-eco-find { --u: 3.13cqw; position: absolute; z-index: 2; pointer-events: none; color: #95a8d8; }
+.tk .h2-eco-doc *, .tk .h2-eco-find * { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace !important; font-weight: 400 !important; font-style: normal; letter-spacing: .04em; line-height: 1; white-space: nowrap; }
+.tk .h2-eco-doc { left: 9.84cqw; top: 16.28cqw; width: 63.15cqw; height: 42cqw; }
+.tk .h2-eco-doc-plan { top: 61cqw; height: 40cqw; color: #a9b6e8; }
+.tk .h2-eco-sec { position: absolute; left: 0; right: 0; top: calc(var(--y) * var(--u)); }
+.tk .h2-eco-sec em { display: block; padding-bottom: .9cqw; border-bottom: .16cqw dotted currentColor; font-size: 1.16cqw; text-transform: uppercase; opacity: .95; }
+.tk .h2-eco-sec span { position: absolute; top: calc((1 + var(--y)) * var(--u)); font-size: 1.12cqw; opacity: .85; }
+.tk .h2-eco-l { left: 7.6cqw; }
+.tk .h2-eco-r { left: 17.8cqw; }
+.tk .h2-eco-r2 { left: 37.5cqw; }
+.tk .h2-eco-rule { position: absolute; left: 16.7cqw; right: 0; top: calc((1 + var(--y)) * var(--u)); border-top: .16cqw dotted currentColor; opacity: .8; }
+.tk .h2-eco-col { position: absolute; left: 16.7cqw; top: 3cqw; bottom: 0; border-left: .16cqw dotted currentColor; opacity: .8; }
+.tk .h2-eco-doc-plan::after { content: ''; position: absolute; left: 16.7cqw; top: 3cqw; bottom: 0; border-left: .16cqw dotted currentColor; opacity: .8; }
+
+.tk .h2-eco-find { left: 78.9cqw; top: 70.2cqw; width: 30cqw; color: #a3b3dc; -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 100%); mask-image: linear-gradient(90deg, #000 60%, transparent 100%); }
+.tk .h2-eco-find em { display: block; padding-bottom: .9cqw; border-bottom: .16cqw dotted currentColor; font-size: 1.16cqw; text-transform: uppercase; }
+.tk .h2-eco-find table { border-collapse: collapse; margin-top: .3cqw; }
+.tk .h2-eco-find th, .tk .h2-eco-find td { padding: 0 0 0 .8cqw; height: 3.2cqw; text-align: left; border-bottom: .16cqw dotted rgba(163, 179, 220, .55); border-left: .16cqw dotted rgba(163, 179, 220, .55); }
+.tk .h2-eco-find th:first-child, .tk .h2-eco-find td:first-child { padding-left: .8cqw; border-left: 0; }
+.tk .h2-eco-find th { width: 9.1cqw; font-size: .9cqw; text-transform: uppercase; }
+.tk .h2-eco-find td { font-size: 1.12cqw; }
+.tk .h2-eco-find th:nth-child(2) { width: 9.8cqw; }
+
+@media (max-width: 991px) {
+  .tk .h2-eco { grid-template-columns: minmax(0, 1fr); padding: 64px 0 32px; gap: 28px; }
+  .tk .h2-eco-copy { padding: 0 var(--gut); }
+  .tk .h2-eco-art { width: 100%; }
+}
+
+/* ---------------------------------------------------------------- fixes after Figma check (detail row + science scene) */
+/* the snap row must snap to its padding, not the screen edge, so card 01 lines up with the heading */
+.tk .h2-detail-track { scroll-padding-left: calc(var(--gut) + clamp(0px, 2.6vw, 84px)); }
+/* the tick never shrinks next to a long line */
+.tk .h2-sci-points li svg, .tk .h2-sci-pure svg { flex: none; }
+
+@media (min-width: 992px) {
+  /* Figma frame 1434 x 860: the scene is placed on the whole section in vw */
+  .tk .h2-sci { min-height: clamp(640px, 60vw, 1150px); }
+  .tk .h2-sci-in { padding-left: 8.1vw; }
+  .tk .h2-sci-stage { position: absolute; inset: 0; }
+  .tk .h2-sci-bottle { --rot: 0deg; transform-origin: 50% 50%; transform: rotate(var(--rot)) translateY(1.2vw); }
+  .tk .h2-sci-slide.is-on .h2-sci-bottle { transform: rotate(var(--rot)); }
+  .tk .h2-sci-bottle-magnesium { --rot: -15deg; left: 64.25vw; top: 10.2vw; width: 18.3vw; }
+  .tk .h2-sci-bottle-berberine { --rot: 13deg; left: 65.2vw; top: 11.8vw; width: 15vw; }
+  .tk .h2-sci-points { left: 45.75vw; top: 26.15vw; width: 22vw; padding: 1.75vw 1.75vw; }
+  .tk .is-berberine .h2-sci-points, .tk .h2-sci-slide:last-child .h2-sci-points { left: 44.4vw; }
+  .tk .h2-sci-points li { gap: 1.05vw; font-size: clamp(14px, 1.18vw, 24px); }
+  .tk .h2-sci-points li + li { margin-top: 1.05vw; }
+  .tk .h2-sci-points li svg { width: 1.45vw; height: 1.45vw; min-width: 18px; min-height: 18px; }
+  .tk .h2-sci-card { left: 64.6vw; right: auto; top: 38.5vw; bottom: auto; width: 27.6vw; border-bottom: 1px solid rgba(255, 255, 255, .38); border-radius: 14px; }
+}
+
+/* ---------------------------------------------------------------- Biomarkers And Labs: animated tiles in a sideways-scrolling row */
+.tk .h2-labs-row { --h: clamp(300px, 34vw, 640px); height: var(--h); gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; cursor: grab; -webkit-overflow-scrolling: touch; }
+.tk .h2-labs-row.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.tk .h2-labs-row figure, .tk .h2-labs-row figure:last-child { flex: 0 0 calc(var(--r) * var(--h)); min-width: 0; scroll-snap-align: start; }
+.tk .h2-labs-row img { -webkit-user-drag: none; pointer-events: none; }
+@media (min-width: 992px) { .tk .h2-labs-row { overflow-x: auto; } .tk .h2-labs-row figure { flex: 0 0 calc(var(--r) * var(--h)); } }
+@media (max-width: 767px) { .tk .h2-labs-row { --h: 300px; } }
+/* auto-scrolling labs row: no snapping (it would fight the glide) */
+.tk .h2-labs-row, .tk .h2-labs-row.is-drag { scroll-snap-type: none; scroll-behavior: auto; }
+.tk .h2-labs-row video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.tk .h2-labs-row figure:hover video { transform: scale(1.04); }
+/* the tick card sizes to its text and tucks only its empty right edge under the bottle, so no words are hidden */
+@media (min-width: 992px) {
+  .tk .h2-sci-points, .tk .is-berberine .h2-sci-points, .tk .h2-sci-slide:last-child .h2-sci-points { left: auto; right: 33vw; width: auto; padding: 1.75vw 6vw 1.75vw 1.75vw; }
+}
+@media (min-width: 992px) { .tk .h2-sci-copy > p:not(.h2-sci-rate) { max-width: max(300px, 26.5vw); } }
+@media (min-width: 992px) { .tk .h2-sci { min-height: clamp(720px, 60vw, 1150px); } }
+
+/* ---------------------------------------------------------------- "Your Health. One Intelligence." cards (merged section, Figma v2) */
+.tk .h2-detail {
+  background:
+    radial-gradient(38% 46% at 34% 8%, rgba(150, 205, 245, .55) 0%, rgba(150, 205, 245, 0) 70%),
+    radial-gradient(30% 40% at 88% 18%, rgba(120, 190, 245, .45) 0%, rgba(120, 190, 245, 0) 70%),
+    radial-gradient(45% 55% at 62% 52%, rgba(10, 40, 150, .55) 0%, rgba(10, 40, 150, 0) 70%),
+    radial-gradient(40% 50% at 8% 92%, rgba(8, 34, 120, .6) 0%, rgba(8, 34, 120, 0) 70%),
+    linear-gradient(160deg, #2a6fcf 0%, #1c53bf 40%, #1a49b0 70%, #2a78d2 100%);
+}
+.tk .h2-card { background: linear-gradient(180deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, .1) 100%); border-color: rgba(255, 255, 255, .32); }
+/* the open card fills deep blue (fades in) */
+.tk .h2-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #2348b8 0%, #1a3ba6 55%, #142f92 100%); opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.tk .h2-card[data-on]::before { opacity: 1; }
+.tk .h2-card[data-on] { border-color: rgba(255, 255, 255, .4); box-shadow: 0 24px 60px rgba(8, 24, 90, .35), inset 0 1px 0 rgba(255, 255, 255, .16); }
+/* the AI Coach art was cut from a purple frame: turn its glow blue and fade it in tighter so it sits on the new blue */
+.tk .h2-card-art .h2-art-coach { filter: grayscale(1) contrast(1.6) brightness(.95); -webkit-mask-image: radial-gradient(42% 36% at 50% 40%, #000 55%, transparent 100%); mask-image: radial-gradient(42% 36% at 50% 40%, #000 55%, transparent 100%); }
+
+/* product slides swap every 2.5 s: quicker fades */
+.tk .h2-sci-slide { transition: opacity .6s ease, visibility .6s; }
+.tk .h2-sci-bg { transition: opacity .7s ease; }
+.tk .h2-sci-bottle { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+
+/* open card (Figma prototype): glass at the top, deep navy at the bottom, and the art comes alive */
+.tk .h2-card::before { background: linear-gradient(180deg, rgba(60, 70, 200, .18) 0%, rgba(32, 54, 170, .55) 45%, #142a86 82%, #11257a 100%); }
+@keyframes h2Spin { to { transform: rotate(360deg); } }
+@keyframes h2Float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5%); } }
+.tk .h2-card-art .h2-art-score, .tk .h2-card-art .h2-art-coach, .tk .h2-card-art .h2-art-cells { transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
+.tk .h2-card[data-on] .h2-art-score { animation: h2Spin 16s linear infinite; }
+.tk .h2-card[data-on] .h2-art-coach { animation: h2Spin 24s linear infinite; }
+.tk .h2-card[data-on] .h2-art-cells { animation: h2Float 4s ease-in-out infinite; }
+.tk .h2-card[data-on] .h2-art-fruit { animation: h2Float 4.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tk .h2-card[data-on] .h2-card-art * { animation: none !important; } }
+/* AI Coach art now carries its own transparency */
+.tk .h2-card-art .h2-art-coach { mix-blend-mode: normal; filter: drop-shadow(0 0 12px rgba(140, 200, 255, .55)); -webkit-mask-image: none; mask-image: none; max-width: 58%; }
+
+/* ================================================================ The Science of What You TAKE — Figma frame, fitted to the window
+   The whole scene sits on one 1434 x 860 stage that is as wide as the screen but never taller than the window,
+   so the bottle, both cards and the copy are always fully in view. Everything inside is sized in cqw (1% of the stage). */
+.tk .h2-sci-bg-magnesium { background: radial-gradient(52.22% 52.22% at 55.83% 46.76%, rgba(191, 224, 235, .45) 0%, rgba(191, 224, 235, 0) 100%), linear-gradient(167.93deg, #0D2140 16.11%, #76A4B1 68.15%, #3B8FA3 125.01%); }
+.tk .h2-sci-bg-berberine { background: linear-gradient(143.13deg, #AA0D45 0%, #6E0A2E 71.43%); }
+.tk .h2-sci-points, .tk .h2-sci-card { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+
+@media (min-width: 992px) {
+  .tk .h2-sci { min-height: 0; }
+  .tk .h2-sci-in { display: block; position: relative; width: min(100%, calc(100vh * 1434 / 860)); width: min(100%, calc(100svh * 1434 / 860)); aspect-ratio: 1434 / 860; min-height: 0; margin: 0 auto; padding: 0; container-type: inline-size; }
+  .tk .h2-sci-stage { position: absolute; inset: 0; }
+
+  /* copy */
+  .tk .h2-sci-copy { position: absolute; left: 8.1cqw; top: 50%; transform: translateY(-50%); width: 34cqw; padding: 0; z-index: 4; }
+  .tk .h2-sci-copy small { margin-bottom: 2.4cqw; font-size: max(11px, .9cqw); }
+  .tk .h2-sci-copy h2 { font-size: 3.9cqw; line-height: 1.07; }
+  .tk .h2-sci-copy > p:not(.h2-sci-rate) { margin-top: 2.5cqw; max-width: 27.5cqw; font-size: max(13px, 1.1cqw); line-height: 1.45; }
+  .tk .h2-sci .h2-btn-glass { margin-top: 2.4cqw; gap: 1.4cqw; padding: .3cqw .3cqw .3cqw 1.75cqw; font-size: max(13px, 1.1cqw); }
+  .tk .h2-sci .h2-btn-glass i { width: max(30px, 2.7cqw); height: max(30px, 2.7cqw); }
+  .tk .h2-sci-rate { margin-top: 2.1cqw; font-size: max(12px, 1.1cqw); }
+  .tk .h2-sci-dots { margin-top: 2cqw; }
+
+  /* bottle, tick card, protocol card (positions from the Figma frame) */
+  .tk .h2-sci-bottle-magnesium { left: 64.25cqw; top: 10.2cqw; width: 18.3cqw; }
+  .tk .h2-sci-bottle-berberine { left: 65.2cqw; top: 11.8cqw; width: 15cqw; }
+  .tk .h2-sci-bottle { transform: rotate(var(--rot)) translateY(1.2cqw); }
+  .tk .h2-sci-points, .tk .is-berberine .h2-sci-points, .tk .h2-sci-slide:last-child .h2-sci-points { left: auto; right: 33cqw; top: 26.15cqw; width: auto; padding: 1.75cqw 6cqw 1.75cqw 1.75cqw; border-radius: max(10px, 1cqw); }
+  .tk .h2-sci-points li { gap: 1.05cqw; font-size: max(12px, 1.18cqw); }
+  .tk .h2-sci-points li + li { margin-top: 1.05cqw; }
+  .tk .h2-sci-points li svg { width: max(16px, 1.45cqw); height: max(16px, 1.45cqw); min-width: 0; min-height: 0; }
+  .tk .h2-sci-card { left: 64.6cqw; top: 38.5cqw; width: 27.6cqw; padding: 1.7cqw 1.7cqw 1.2cqw; border-radius: max(10px, 1cqw); }
+  .tk .h2-sci-card small, .tk .h2-sci-pure, .tk .h2-sci-active { font-size: max(10px, .78cqw); }
+  .tk .h2-sci-pure { padding: .3cqw .6cqw; gap: .4cqw; }
+  .tk .h2-sci-pure svg { width: max(11px, 1cqw); height: max(11px, 1cqw); }
+  .tk .h2-sci-card h3 { font-size: max(16px, 1.56cqw); margin: .5cqw 0 .7cqw; }
+  .tk .h2-sci-active { padding: .3cqw .7cqw; gap: .45cqw; }
+  .tk .h2-sci-card dl { margin-top: 1cqw; }
+  .tk .h2-sci-card dl div { padding: .45cqw 0; font-size: max(11px, .83cqw); }
+  .tk .h2-sci-bar { margin: .9cqw 0 .8cqw; padding-top: .9cqw; }
+  .tk .h2-sci-steps { font-size: max(10px, .73cqw); }
+}
+@media (min-width: 992px) {
+  .tk .h2-sci-copy { top: calc(50% + 5.8cqw); }
+  .tk .h2-sci-copy > p:not(.h2-sci-rate) { font-size: max(13px, 1.28cqw); max-width: 27.5cqw; }
+  .tk .h2-sci .h2-btn-glass, .tk .h2-sci-rate { font-size: max(13px, 1.2cqw); }
+}
+/* small laptops: the card's minimum text sizes make it a little taller than the frame, so leave room under it */
+@media (min-width: 992px) and (max-width: 1280px) { .tk .h2-sci { padding-bottom: 44px; } }
+
+/* ================================================================ Science section, re-measured on the Figma mirror at 1920 wide
+   (the frame scales with the screen width, like Figma; 1cqw = 1% of the section width) */
+@media (min-width: 992px) {
+  .tk .h2-sci-in { width: 100%; aspect-ratio: 16 / 9; }
+  .tk .h2-sci-copy { top: 12.3cqw; transform: none; width: 36cqw; }
+  .tk .h2-sci-copy small { margin-bottom: 2.2cqw; font-size: max(11px, .86cqw); letter-spacing: .03em; }
+  .tk .h2-sci-copy h2 { font-size: 3.97cqw; line-height: .99; }
+  .tk .h2-sci-copy > p:not(.h2-sci-rate) { margin-top: 1.65cqw; max-width: 26cqw; font-size: max(13px, 1.15cqw); line-height: 1.45; }
+  .tk .h2-sci .h2-btn-glass { margin-top: 2.1cqw; height: 3.6cqw; min-height: 40px; gap: 1.15cqw; padding: 0 .6cqw 0 1.72cqw; font-size: max(13px, 1.15cqw); }
+  .tk .h2-sci .h2-btn-glass i { width: max(30px, 2.4cqw); height: max(30px, 2.4cqw); }
+  .tk .h2-sci-rate { margin-top: 2.1cqw; font-size: max(12px, 1.15cqw); }
+  .tk .h2-sci-rate span { letter-spacing: .1em; margin-right: .8cqw; }
+  .tk .h2-sci-dots { margin-top: 1.6cqw; }
+
+  .tk .h2-sci-points, .tk .is-berberine .h2-sci-points, .tk .h2-sci-slide:last-child .h2-sci-points { right: auto; left: 45.86cqw; top: 20.84cqw; padding: 1.67cqw 6cqw 1.67cqw 1.77cqw; }
+  .tk .h2-sci-slide:last-child .h2-sci-points { left: 44.45cqw; }
+  .tk .h2-sci-points li { gap: .9cqw; font-size: max(12px, 1.15cqw); line-height: 1.2; }
+  .tk .h2-sci-points li + li { margin-top: 1.04cqw; }
+  .tk .h2-sci-points li svg { width: max(15px, 1.2cqw); height: max(15px, 1.2cqw); }
+  .tk .h2-sci-card { left: 64.6cqw; top: 33.1cqw; width: 27.46cqw; padding: 1.6cqw 1.72cqw 1.3cqw; }
+}
+@media (min-width: 992px) {
+  .tk .h2-sci-bottle-magnesium { left: 62.75cqw; top: 4.6cqw; width: 20.3cqw; }
+  .tk .h2-sci-bottle-berberine { left: 63.9cqw; top: 6.2cqw; width: 16.6cqw; }
+  .tk .h2-sci-copy small { font-size: max(11px, .92cqw); }
+  .tk .h2-sci-copy > p:not(.h2-sci-rate) { font-size: max(13px, 1.25cqw); max-width: 28cqw; }
+  .tk .h2-sci .h2-btn-glass { font-size: max(13px, 1.22cqw); }
+  .tk .h2-sci-rate { font-size: max(12px, 1.27cqw); }
+  .tk .h2-sci-dots { display: none; }
+  .tk .h2-sci-points li { font-size: max(12px, 1.33cqw); }
+  .tk .h2-sci-points li + li { margin-top: .85cqw; }
+  .tk .h2-sci-card small { font-size: max(10px, .9cqw); font-weight: 400; letter-spacing: .05em; }
+  .tk .h2-sci-pure, .tk .h2-sci-active { font-size: max(10px, .85cqw); }
+  .tk .h2-sci-card h3 { font-size: max(16px, 1.74cqw); }
+  .tk .h2-sci-card dl div { font-size: max(11px, .93cqw); }
+  .tk .h2-sci-steps { font-size: max(10px, .8cqw); }
+}
+@media (min-width: 992px) {
+  .tk .h2-sci-copy > p:not(.h2-sci-rate) { max-width: 26.6cqw; }
+  .tk .h2-sci-bottle-berberine { left: 64.5cqw; top: 5.6cqw; }
+}
+
+/* "Beneath the Surface" sits right under the product slides: no white gap between them */
+.tk .tk-feature-light.tk-feature-flush { margin-top: 0; }
+
+/* ================================================================ Phones and tablets (up to 991px)
+   The science slides flow instead of sitting on a fixed stage: copy, then the bottle, then the two glass cards.
+   Both slides share one grid cell, so the section is as tall as one slide and nothing is cut off. */
+@media (max-width: 991px) {
+  .tk .h2-sci { min-height: 0; }
+  .tk .h2-sci-in { display: block; min-height: 0; padding: 0 var(--gut) 56px; }
+  .tk .h2-sci-copy { padding: 64px 0 0; }
+  .tk .h2-sci-copy > p:not(.h2-sci-rate) { max-width: 520px; }
+  .tk .h2-sci-stage { display: grid; min-height: 0; margin-top: 20px; }
+  .tk .h2-sci-slide { position: relative; inset: auto; grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .tk .h2-sci-bottle, .tk .h2-sci-bottle-magnesium, .tk .h2-sci-bottle-berberine { position: relative; left: auto; right: auto; top: auto; z-index: 2; max-width: none; margin: 0 0 -44px; transform-origin: 50% 50%; transform: rotate(var(--rot)) translateY(14px); }
+  .tk .h2-sci-slide.is-on .h2-sci-bottle { transform: rotate(var(--rot)); }
+  .tk .h2-sci-bottle-magnesium { --rot: -15deg; width: min(66vw, 300px); }
+  .tk .h2-sci-bottle-berberine { --rot: 13deg; width: min(54vw, 250px); }
+  .tk .h2-sci-points, .tk .is-berberine .h2-sci-points, .tk .h2-sci-slide:last-child .h2-sci-points { position: relative; left: auto; right: auto; top: auto; z-index: 3; width: 100%; max-width: 460px; padding: 20px 22px; border-radius: 14px; }
+  .tk .h2-sci-points li { white-space: normal; font-size: 15px; gap: 12px; }
+  .tk .h2-sci-points li + li { margin-top: 12px; }
+  .tk .h2-sci-points li svg { width: 18px; height: 18px; }
+  .tk .h2-sci-card { position: relative; left: auto; right: auto; top: auto; bottom: auto; z-index: 3; width: 100%; max-width: 460px; margin-top: 14px; padding: 18px 20px 14px; border-bottom: 1px solid rgba(255, 255, 255, .38); border-radius: 14px; }
+  .tk .h2-sci-card small, .tk .h2-sci-pure, .tk .h2-sci-active { font-size: 12px; }
+  .tk .h2-sci-card h3 { font-size: 20px; }
+  .tk .h2-sci-card dl div { font-size: 13px; }
+  .tk .h2-sci-steps { font-size: 12px; }
+}
+/* tablets: bottle on the right, the two cards stacked on the left */
+@media (min-width: 768px) and (max-width: 991px) {
+  .tk .h2-sci-in { padding-bottom: 72px; }
+  .tk .h2-sci-copy { padding-top: 80px; }
+  .tk .h2-sci-stage { margin-top: 8px; }
+  .tk .h2-sci-slide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 32px; align-items: center; justify-items: stretch; }
+  .tk .h2-sci-bottle, .tk .h2-sci-bottle-magnesium, .tk .h2-sci-bottle-berberine { grid-column: 2; grid-row: 1 / 3; justify-self: center; margin: 0; }
+  .tk .h2-sci-bottle-magnesium { width: min(38vw, 330px); }
+  .tk .h2-sci-bottle-berberine { width: min(31vw, 270px); }
+  .tk .h2-sci-points, .tk .is-berberine .h2-sci-points, .tk .h2-sci-slide:last-child .h2-sci-points { grid-column: 1; grid-row: 1; align-self: end; max-width: none; margin-top: 40px; }
+  .tk .h2-sci-card { grid-column: 1; grid-row: 2; align-self: start; max-width: none; }
+}
+/* phones: "Engineering The Future" stays on one line */
+@media (max-width: 767px) {
+  .tk .h2-eco h2 { font-size: min(calc((100vw - 2 * var(--gut, 20px)) / 12.9), 52px); }
+}
