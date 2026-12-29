@@ -363,6 +363,7 @@ export const cg_DetailsofKeyManagerialPersonnelandComplianceOfficer = [
 export const corporateAnnouncements = {
         FY27: [],
         FY26: [
+            { year: 'FY 2025-26', description: 'Trading Window Closure 31.12.2026', link: '/assets/investordata/corporate-announcement/Trading Window Closure 31.12.2026.pdf' },
             { year: 'FY 2025-26', description: 'Newspaper Advt for Postal ballot 13.07.2026', link: 'https://res.cloudinary.com/dlmcpmdpn/image/upload/v1786710523/Newspaper_Advt_for_Postal_ballot_13.07.2026_gd15cc.pdf' },
             { year: 'FY 2025-26', description: 'CC 74 5-30.06.2026', link: 'https://res.cloudinary.com/dlmcpmdpn/image/upload/v1786710347/CC_74_5_-30.06.2026_xyc20e.pdf' },
             { year: 'FY 2025-26', description: 'Press Release', link: '/assets/investordata/corporate-announcement/TakeLimited.pdf' },
