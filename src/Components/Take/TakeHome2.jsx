@@ -92,24 +92,35 @@ const DETAILS = [
   { n: '04', t: ['Nutrition', 'Insights'], d: 'Snap your plate and see how every meal fits your markers and goals.', art: <span className="h2-art-fruit" aria-hidden="true"><i /></span> },
 ];
 
+const DETAIL_SPEED = 40; // px per second
+
 export function TakeDetails() {
-  const [on, setOn] = useState(0); // the hovered card opens (fill, text, moving art); card 01 stays open as the lead
+  const [on, setOn] = useState(-1); // the hovered card opens (fill, text, moving art); each card 01 stays open as the lead
+  const hover = useRef(false); // the row holds still while the cursor is on it, so an open card can be read
+  const rowProps = useAutoScroll(DETAILS.length, DETAIL_SPEED, hover);
+  const cards = [...DETAILS, ...DETAILS, ...DETAILS]; // three copies so the loop never shows an end
   return (
     <section className="h2-detail">
       <h2 data-reveal="up">Your Health.<br />One Intelligence.</h2>
-      <div className="h2-detail-track" onMouseLeave={() => setOn(0)}>
-        {DETAILS.map((c, k) => (
-          <article key={c.n} className={`h2-card h2-card-${k + 1}`} data-on={on === k || k === 0 ? '' : undefined} tabIndex={0} data-reveal="up" style={{ '--i': k }}
-            onMouseEnter={() => setOn(k)} onFocus={() => setOn(k)} onClick={() => setOn(k)}>
-            <span className="h2-card-grid" aria-hidden="true" />
-            <b className="h2-card-n">{c.n}</b>
-            <div className="h2-card-art">{c.art}</div>
-            <div className="h2-card-text">
-              <h3>{c.t[0]}<br />{c.t[1]}</h3>
-              <p>{c.d}</p>
-            </div>
-          </article>
-        ))}
+      <div className="h2-detail-track" {...rowProps}
+        onPointerEnter={(e) => { if (e.pointerType === 'mouse') hover.current = true; }}
+        onPointerLeave={(e) => { hover.current = false; setOn(-1); rowProps.onPointerLeave(e); }}>
+        {cards.map((c, k) => {
+          const copy = k >= DETAILS.length;
+          return (
+            <article key={k} className={`h2-card h2-card-${(k % DETAILS.length) + 1}`} data-on={on === k || k % DETAILS.length === 0 ? '' : undefined}
+              tabIndex={copy ? -1 : 0} aria-hidden={copy || undefined} data-reveal="up" style={{ '--i': k % DETAILS.length }}
+              onMouseEnter={() => setOn(k)} onFocus={() => setOn(k)} onClick={() => setOn(k)}>
+              <span className="h2-card-grid" aria-hidden="true" />
+              <b className="h2-card-n">{c.n}</b>
+              <div className="h2-card-art">{c.art}</div>
+              <div className="h2-card-text">
+                <h3>{c.t[0]}<br />{c.t[1]}</h3>
+                <p>{c.d}</p>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
@@ -139,7 +150,7 @@ const PRODUCTS = [
     points: ['Research-led formulations', 'Carefully selected ingredients', 'Quality-tested products'],
   },
 ];
-const SLIDE_MS = 2500; // matches the Figma prototype: the two products swap every 2.5 s
+const SLIDE_MS = 5000; // each product stays 5 s, then a slow, gentle cross-fade
 
 export function TakeScience() {
   const [at, setAt] = useState(0);
@@ -169,7 +180,7 @@ export function TakeScience() {
 
         <div className="h2-sci-stage">
           {PRODUCTS.map((p, k) => (
-            <div key={p.id} className={`h2-sci-slide ${k === at ? 'is-on' : ''}`} aria- ={k !== at}>
+            <div key={p.id} className={`h2-sci-slide ${k === at ? 'is-on' : ''}`} aria-hidden={k !== at}>
               <img className={`h2-sci-bottle h2-sci-bottle-${p.id}`} src={p.bottle} alt={p.name} loading="lazy" />
               <ul className="h2-sci-points">
                 {p.points.map((t) => <li key={t}><Check />{t}</li>)}
@@ -209,8 +220,10 @@ const LAB_TILES = [
 ];
 const LAB_SPEED = 45; // px per second
 
-export function TakeLabTiles() {
-  // the row glides sideways on its own and loops; swipe on touch or drag with a mouse to move it yourself
+/* A row that glides sideways on its own and loops forever. The row holds several copies of the same items;
+   `count` is how many items one copy has. Swipe on touch, use the wheel, or drag with a mouse to move it yourself;
+   it picks up again a moment later. It also waits while `paused.current` is true (e.g. the cursor is on a card). */
+function useAutoScroll(count, speed, paused) {
   const row = useRef(null);
   const drag = useRef(null);
   const hold = useRef(0); // auto-scroll waits until this time (ms)
@@ -221,7 +234,7 @@ export function TakeLabTiles() {
     let pos = el.scrollLeft, got = el.scrollLeft, last = 0, raf = 0, seen = true;
     const period = () => {
       const k = el.children;
-      return k.length > LAB_TILES.length ? k[LAB_TILES.length].offsetLeft - k[0].offsetLeft : 0;
+      return k.length > count ? k[count].offsetLeft - k[0].offsetLeft : 0;
     };
     const tick = (t) => {
       const dt = last ? Math.min(t - last, 64) : 0;
@@ -229,7 +242,7 @@ export function TakeLabTiles() {
       const p = period();
       if (p > 0) {
         if (Math.abs(el.scrollLeft - got) > 1) pos = el.scrollLeft; // the visitor moved it (the browser rounds, so compare with what it kept)
-        if (seen && !drag.current && t > hold.current) pos += (LAB_SPEED * dt) / 1000;
+        if (seen && !drag.current && !paused?.current && t > hold.current) pos += (speed * dt) / 1000;
         if (pos >= p) pos -= p;
         if (pos < 0) pos += p;
         el.scrollLeft = pos;
@@ -249,16 +262,18 @@ export function TakeLabTiles() {
       cancelAnimationFrame(raf); io.disconnect();
       el.removeEventListener('touchstart', wait); el.removeEventListener('touchmove', wait); el.removeEventListener('wheel', wait);
     };
-  }, []);
+  }, [count, speed, paused]);
 
   const down = (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag.current = { x: e.clientX, left: row.current.scrollLeft };
+    drag.current = { x: e.clientX, left: row.current.scrollLeft, moved: false };
     row.current.classList.add('is-drag');
   };
   const move = (e) => {
     const d = drag.current;
-    if (d) row.current.scrollLeft = d.left - (e.clientX - d.x);
+    if (!d) return;
+    if (Math.abs(e.clientX - d.x) > 3) d.moved = true;
+    row.current.scrollLeft = d.left - (e.clientX - d.x);
   };
   const up = () => {
     if (!drag.current) return;
@@ -266,11 +281,16 @@ export function TakeLabTiles() {
     hold.current = performance.now() + 1200;
     row.current?.classList.remove('is-drag');
   };
-  const tiles = [...LAB_TILES, ...LAB_TILES]; // two copies so the loop never shows an end
+  return { ref: row, onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerLeave: up, onDragStart: (e) => e.preventDefault() };
+}
+
+export function TakeLabTiles() {
+  const rowProps = useAutoScroll(LAB_TILES.length, LAB_SPEED);
+  const tiles = [...LAB_TILES, ...LAB_TILES, ...LAB_TILES]; // three copies so the loop never shows an end, even on very wide screens
   return (
     <section className="h2-labs">
       <h2 data-reveal="up">Biomarkers And Labs.</h2>
-      <div className="h2-labs-row" ref={row} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} onDragStart={(e) => e.preventDefault()}>
+      <div className="h2-labs-row" {...rowProps}>
         {tiles.map(([src, alt, r], k) => (
           <figure key={k} style={{ '--r': r }} aria-hidden={k >= LAB_TILES.length || undefined}>
             {/* short looping clip; the poster is its finished frame, so the tile is never blank */}

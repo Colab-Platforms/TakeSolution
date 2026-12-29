@@ -373,9 +373,15 @@ export function TakeWhatIf() {
             <h3>{steps[idx][0]}</h3>
             <p>{steps[idx][1]}</p>
           </div>
-          <span className="tk-dial-hint">Scroll, or click a number on the arc</span>
         </div>
       </div>
+      <span className="tk-dial-hint">
+        <svg className="tk-dial-mouse" viewBox="0 0 18 28" aria-hidden="true">
+          <rect x="1" y="1" width="16" height="26" rx="8" />
+          <circle className="tk-dial-wheel" cx="9" cy="8" r="1.3" />
+        </svg>
+        Click a number or Scroll Down
+      </span>
       </div>
 
       {intro && createPortal(<div className="tk tk-intro"><TakeHero overlay layerRef={layer} /></div>, document.body)}
