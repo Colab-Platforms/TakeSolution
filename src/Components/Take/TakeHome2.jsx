@@ -92,24 +92,57 @@ const DETAILS = [
   { n: '04', t: ['Nutrition', 'Insights'], d: 'Snap your plate and see how every meal fits your markers and goals.', art: <span className="h2-art-fruit" aria-hidden="true"><i /></span> },
 ];
 
-const DETAIL_SPEED = 40; // px per second
+
+/* Row the user scrolls: mouse wheel / trackpad while the cursor is on it, click-and-drag, swipe on touch.
+   A vertical wheel turns the row until it reaches an end, then the page scrolls on as normal. */
+function useDragScroll() {
+  const ref = useRef(null);
+  const drag = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const onWheel = (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways trackpad swipe: the browser handles it
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      const atStart = el.scrollLeft <= 0 && e.deltaY < 0;
+      const atEnd = el.scrollLeft >= max - 1 && e.deltaY > 0;
+      if (atStart || atEnd) return; // let the page carry on
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+  const end = () => { drag.current = null; ref.current?.classList.remove('is-drag'); };
+  return {
+    ref,
+    onPointerDown: (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag.current = { x: e.clientX, left: ref.current.scrollLeft, moved: false }; },
+    onPointerMove: (e) => {
+      const d = drag.current;
+      if (!d) return;
+      const dx = e.clientX - d.x;
+      if (!d.moved && Math.abs(dx) > 4) { d.moved = true; ref.current.classList.add('is-drag'); }
+      if (d.moved) ref.current.scrollLeft = d.left - dx;
+    },
+    onPointerUp: end,
+    onPointerLeave: end,
+    onDragStart: (e) => e.preventDefault(),
+  };
+}
 
 export function TakeDetails() {
-  const [on, setOn] = useState(-1); // the hovered card opens (fill, text, moving art); each card 01 stays open as the lead
-  const hover = useRef(false); // the row holds still while the cursor is on it, so an open card can be read
-  const rowProps = useAutoScroll(DETAILS.length, DETAIL_SPEED, hover);
-  const cards = [...DETAILS, ...DETAILS, ...DETAILS]; // three copies so the loop never shows an end
+  const [on, setOn] = useState(-1); // the hovered card opens (fill, text, moving art); card 01 stays open as the lead
+  const rowProps = useDragScroll();
   return (
     <section className="h2-detail">
       <h2 data-reveal="up">Your Health.<br />One Intelligence.</h2>
       <div className="h2-detail-track" {...rowProps}
-        onPointerEnter={(e) => { if (e.pointerType === 'mouse') hover.current = true; }}
-        onPointerLeave={(e) => { hover.current = false; setOn(-1); rowProps.onPointerLeave(e); }}>
-        {cards.map((c, k) => {
-          const copy = k >= DETAILS.length;
+        onPointerLeave={(e) => { setOn(-1); rowProps.onPointerLeave(e); }}>
+        {DETAILS.map((c, k) => {
           return (
-            <article key={k} className={`h2-card h2-card-${(k % DETAILS.length) + 1}`} data-on={on === k || k % DETAILS.length === 0 ? '' : undefined}
-              tabIndex={copy ? -1 : 0} aria-hidden={copy || undefined} data-reveal="up" style={{ '--i': k % DETAILS.length }}
+            <article key={k} className={`h2-card h2-card-${k + 1}`} data-on={on === k || k === 0 ? '' : undefined}
+              tabIndex={0} data-reveal="up" style={{ '--i': k }}
               onMouseEnter={() => setOn(k)} onFocus={() => setOn(k)} onClick={() => setOn(k)}>
               <span className="h2-card-grid" aria-hidden="true" />
               <b className="h2-card-n">{c.n}</b>

@@ -14,7 +14,7 @@ const NotFound = () => {
       <h1 style={{ fontSize: '6rem', margin: '0', color: '#333' }}>404</h1>
       <h2 style={{ fontSize: '2rem', margin: '20px 0', color: '#666' }}>Page Not Found</h2>
       <p style={{ fontSize: '1.2rem', color: '#888', marginBottom: '30px' }}>
-        The page you're looking for doesn't exist.
+        The page you&apos;re looking for doesn&apos;t exist.
       </p>
       <Link 
         to="/" 

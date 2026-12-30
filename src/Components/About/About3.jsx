@@ -1,9 +1,8 @@
-import { Link } from "react-router-dom";
 import parse from 'html-react-parser';
 import { useEffect } from "react";
 import loadBackgroudImages from "../Common/loadBackgroudImages";
 
-const About3 = ({bgImg,MainImg,SubTitle,Title,Content,listTitle1,listTitle2,BoxTitle1,BoxTitle2,img1,img2,img3,img4}) => {
+const About3 = ({MainImg,SubTitle,Title,Content,img1,img2,img3,img4}) => {
 
     useEffect(() => {
         loadBackgroudImages();

@@ -4,7 +4,7 @@ export const CarouselContext = createContext();
 
 export const CarouselProvider = ({ children }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isTransitioning] = useState(false);
 
   // Auto-slide with different intervals - main image (0) stays 10s, others 5s
   useEffect(() => {

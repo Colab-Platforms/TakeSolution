@@ -1,10 +1,6 @@
 import About4 from "../Components/About/About4";
 import About5 from "../Components/About/About5";
 import About6 from "../Components/About/About6";
-import Blog1 from "../Components/Blog/Blog1";
-import Brand from "../Components/Brand/Brand";
-import BreadCumb from "../Components/Common/BreadCumb";
-import Project1 from "../Components/Project/Project1";
 
 const About = () => {
     return (

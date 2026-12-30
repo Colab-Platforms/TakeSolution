@@ -1,9 +1,8 @@
 import emailjs from '@emailjs/browser';
 import { useEffect, useState } from "react";
-import BreadCumb from "../Components/Common/BreadCumb";
 import SectionTitle from "../Components/Common/SectionTitle";
 import loadBackgroudImages from "../Components/Common/loadBackgroudImages";
-import { CheckCircle, DollarSign, PieChart, TrendingUp, ShieldCheck, Mail } from "lucide-react";
+import { DollarSign, PieChart, TrendingUp, ShieldCheck } from "lucide-react";
 
 const Funding = () => {
     useEffect(() => {
