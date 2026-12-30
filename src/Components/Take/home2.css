@@ -24,13 +24,6 @@
 }
 
 /* ---------- Your Health. One Intelligence. ---------- */
-.tk .h2-one { position: relative; overflow: hidden; background: #8fa5c9; }
-.tk .h2-one img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.tk .h2-one h2 { position: absolute; left: var(--gut); top: clamp(36px, 5.6vw, 110px); margin: 0; font-family: 'ABC Diatype Expanded', sans-serif !important; font-weight: 500 !important; font-size: clamp(34px, 4.7vw, 88px); line-height: 1.06; letter-spacing: -0.04em; color: #fff; text-shadow: 0 2px 30px rgba(20, 40, 90, .18); }
-@media (max-width: 767px) {
-  .tk .h2-one img { aspect-ratio: 4 / 5; object-position: 50% 60%; }
-  .tk .h2-one h2 { top: 32px; }
-}
 
 /* ---------- Intelligence In Every Detail ---------- */
 .tk .h2-detail { position: relative; overflow: hidden; padding: clamp(56px, 4.8vw, 96px) 0 clamp(56px, 4.8vw, 96px); color: #fff;
@@ -180,7 +173,7 @@
   .tk .h2-eco h2 { font-size: clamp(32px, 7vw, 52px); }
 }
 @media (max-width: 767px) {
-  .tk .h2-one h2 { top: 84px; }
+  
   .tk .h2-sci-stage { min-height: 720px; }
   .tk .h2-sci-bottle { top: 0; right: 2%; width: 54%; }
   .tk .h2-sci-points { top: 300px; right: auto; }
@@ -555,3 +548,20 @@
 .tk .h2-detail-track { scroll-snap-type: none; scroll-behavior: auto; overscroll-behavior-x: contain; cursor: grab; -webkit-overflow-scrolling: touch; }
 .tk .h2-detail-track.is-drag { cursor: grabbing; user-select: none; }
 .tk .h2-detail-track img { -webkit-user-drag: none; }
+
+/* product eyebrow (Quad Magnesium Complex / Liposomal Berberine HCL): Inter Display SemiBold 12px, 100%, 4%, uppercase */
+.tk .h2-sci.h2-sci.h2-sci .h2-sci-copy small { font-weight: 600 !important; font-size: 12px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
+@media (min-width: 992px) { .tk .h2-sci.h2-sci.h2-sci .h2-sci-copy small { font-size: max(11px, .833cqw); } }
+
+/* berberine slide: pink 1.4px border and the faint dark gradient from the Figma, on the cards and the Explore button */
+.tk .h2-sci-slide:last-child .h2-sci-points, .tk .h2-sci-slide:last-child .h2-sci-card { --bd: #CF7091; background: linear-gradient(139.97deg, rgba(0, 0, 0, .04) 19.35%, rgba(0, 0, 0, 0) 74.51%); }
+.tk .h2-sci-slide:last-child .h2-sci-points::after, .tk .h2-sci-slide:last-child .h2-sci-card::after { padding: 1.4px; }
+.tk .h2-sci-slide:last-child .h2-sci-points li svg { color: #CF7091; stroke: #CF7091; }
+.tk .h2-sci.is-berberine .h2-btn-glass { background: linear-gradient(139.97deg, rgba(0, 0, 0, .04) 19.35%, rgba(0, 0, 0, 0) 74.51%); }
+.tk .h2-sci.is-berberine .h2-btn-glass::after { padding: 1.4px; background: #CF7091; }
+.tk .h2-sci.is-berberine .h2-btn-glass i { border-color: #CF7091; background: transparent; }
+.tk .h2-sci.is-berberine .h2-btn-glass:hover { background: linear-gradient(139.97deg, rgba(0, 0, 0, .1) 19.35%, rgba(0, 0, 0, .02) 74.51%); }
+
+/* Biomarkers & Labs tiles: shorter again */
+.tk .h2-labs-row { --h: clamp(190px, 18vw, 340px); }
+@media (max-width: 767px) { .tk .h2-labs-row { --h: 200px; } }

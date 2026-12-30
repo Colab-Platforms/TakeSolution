@@ -1,35 +1,18 @@
 import Slider from "react-slick";
 import data from '../../Data/project2.json';
 import { Link } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import loadBackgroudImages from "../Common/loadBackgroudImages";
 import SectionTitle from "../Common/SectionTitle";
 
 const Project2 = () => {
 
-    const [isDesktop, setIsDesktop] = useState(window.innerWidth > 1199);
-
     useEffect(() => {
         loadBackgroudImages();
       }, []);
 
-    useEffect(() => {
-      const handleResize = () => {
-        setIsDesktop(window.innerWidth > 1199);
-      };
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
       const sliderRef = useRef(null);
 
-      const next = () => {
-        sliderRef.current.slickNext();
-      };
-
-      const previous = () => {
-        sliderRef.current.slickPrev();
-      };
 
     const settings = {
         dots: false,
@@ -60,8 +43,6 @@ const Project2 = () => {
         ]
       };
 
-    // Show navigation buttons on mobile always, on desktop only when there are more than 3 projects
-    const showNavButtons = !isDesktop || data.length > 3;
 
     return (
         <div className="project-area styl-two" >

@@ -14,24 +14,8 @@ const features = [
   { icon: <FeatIcon name="heart" />, t: 'More Good Years.', d: 'One ecosystem built to keep you living better for longer.' },
 ];
 
-/* make sure iPhone Safari treats the video as muted, then play it only while on screen */
-function useAutoVideo(ref) {
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return undefined;
-    v.muted = true;
-    v.setAttribute('muted', '');
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { v.pause(); return undefined; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.05 });
-    io.observe(v);
-    return () => io.disconnect();
-  }, [ref]);
-}
-
 export function TakeHero({ overlay = false, layerRef = null }) {
-  const video = useRef(null);
   const root = useRef(null);
-  useAutoVideo(video);
   useEffect(() => {
     const el = root.current;
     if (overlay) { el?.classList.add('is-in'); return undefined; }
@@ -46,7 +30,7 @@ export function TakeHero({ overlay = false, layerRef = null }) {
       ref={(el) => { root.current = el; if (layerRef) layerRef.current = el; }}
     >
       <TakeHeader embedded />
-      <video ref={video} className="tk-hero2-video" src={img('hero-field.mp4')} poster={img('hero-field.jpg')} muted loop playsInline autoPlay preload="auto" aria-hidden="true" />
+      <img className="tk-hero2-video tk-hero2-photo" src={img('hero-phone.webp')} alt="" aria-hidden="true" draggable="false" />
       <div className="tk-hero2-shade" aria-hidden="true" />
 
       <h1 className="tk-hero2-title">
@@ -82,13 +66,13 @@ const TICKS = Array.from({ length: 60 }, (_, i) => i * 6);
 
 export function TakeWhatIf() {
   const [idx, setIdx] = useState(0);
-  const pill = useRef(null);
+
   const pillBox = useRef(null);
   const layer = useRef(null);
   const [intro, setIntro] = useState(false);
   const sec = useRef(null);
   const opening = useRef(false); // the video-open animation has started (plays once)
-  useAutoVideo(pill);
+
 
   /* Opening (as in the reference video): the small girl video in the pill grows into the
      full-screen hero, then the page rests on the hero. */
@@ -344,7 +328,7 @@ export function TakeWhatIf() {
           aria-label="Open the TAKE story"
           onClick={playIntro}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playIntro(); } }}
-        ><video ref={pill} src={img('whatif-pill.mp4')} poster={img('whatif-pill.jpg')} muted loop playsInline autoPlay /></span><br />
+        ><img src={img('whatif-pill-phone.webp')} alt="" draggable="false" /></span><br />
         Health Was...
       </h2>
 

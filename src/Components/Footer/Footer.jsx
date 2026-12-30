@@ -3,14 +3,6 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
 
-    const Services = [
-        'IT Management',
-        'Digital Marketing',
-        'Web Development',
-        'App Development',
-        'Digital Marketing',
-      ];
-
       const UsefulLinks = [
           {title:'Home', link:'/'},
         {title:'Investor', link:'/investor'},
@@ -97,18 +89,6 @@ const Footer = () => {
                                 </ul>
                             </div>
                         </div>
-                        {/* <div className="col-lg-3 col-md-6 col-sm-6">
-                            <div className="footer-widget left">
-                                <div className="widget-title">
-                                    <h2>Services.</h2>
-                                </div>
-                                <ul>
-                                {Services.map((item, i) => ( 
-                                    <li key={i}><Link to="/service/service-details">{item}</Link></li>
-                                ))}
-                                </ul>
-                            </div>
-                        </div> */}
                         <div className="col-lg-3 col-md-6 col-sm-6">
                             <div className="footer-widget-newsletter">
                                 <div className="widget-title">

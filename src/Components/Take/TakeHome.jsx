@@ -32,7 +32,6 @@ const faqs = [
   ['How can my organisation partner with TAKE?', <>Write to <a href="mailto:partnership@takelimited.com">partnership@takelimited.com</a> and our team will get back to you.</>],
 ];
 
-/* Berberine capsules video behind "Health starts with what you take." (muted for iPhone autoplay, plays only while on screen) */
 const CloseIcon = () => <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>;
 const ExpandIcon = () => <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
