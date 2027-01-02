@@ -71,9 +71,9 @@ export const GENES = [
 export const STEPS = [
   ['Pick a morning', 'Choose a test, a time and your address. Longevity needs a morning visit, for cortisol.', 'step-morning'],
   ['Stop eating the night before', '10 hours without food. Water is fine. We tell you the exact time.', 'step-fasting'],
-  ['Give one sample at home', 'A trained collector visits for about 10 minutes. DNA uses saliva, not blood.', 'step-sample'],
+  ['Give one sample at home', 'A trained collector visits for about 10 minutes. DNA uses saliva, not blood.', 'step-finger'],
   ['Read your report', 'It arrives in the TAKE app within 48 hours.', 'step-report'],
-  ['Check again in 12 weeks', 'See on one chart whether your plan worked.', 'step-again'],
+  ['Check again in 12 weeks', 'See on one chart whether your plan worked.', 'step-arm'],
 ];
 
 export const HANDLERS = [
