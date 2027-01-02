@@ -7,6 +7,7 @@ import './take.css';
 const links = [
   ['TAKE.Health', 'https://www.take.health/'],
   ['TAKE.Shop', 'https://shop.take.health/'],
+  ['TAKE.Labs', '/take-labs'],
   ['Investors', '/#investors'],
   ['FAQ', '/#faq'],
   ['Careers', '/careers'],
@@ -27,8 +28,8 @@ export default function TakeHeader({ embedded = false }) {
     return () => window.removeEventListener('scroll', on);
   }, [embedded]);
 
-  /* Home page: the header is part of the video hero at the top. Once the visitor scrolls down from the
-     hero, this fixed copy stays on screen (dark glass bar) for the rest of the page. It never shows on the
+  /* Home page: the header is part of the first section ("Engineering The Future"). Once the visitor scrolls
+     down from it, this fixed copy stays on screen (dark glass bar) for the rest of the page. It never shows on the
      white "What If" intro, which has its own logo. */
   const [homePinned, setHomePinned] = useState(false);
   useEffect(() => {
@@ -36,7 +37,7 @@ export default function TakeHeader({ embedded = false }) {
     let raf = 0;
     const check = () => {
       raf = 0;
-      const hero = document.querySelector('.tk-hero2-main');
+      const hero = document.querySelector('.tk-home-top');
       setHomePinned(!!hero && hero.getBoundingClientRect().top < -40);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(check); };

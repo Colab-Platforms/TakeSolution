@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { rise, useRiseUp } from './riseUp';
 import './take.css';
 import './investor.css';
@@ -32,6 +33,7 @@ function Field({ label, children, wide, idx = 0 }) {
 
 export default function TakeContact() {
   const root = useRef(null);
+  const { state } = useLocation(); // TAKE Labs bookings arrive with the brief already written
   useRiseUp(root);
   const form = useRef(null);
   const [sent, setSent] = useState(false);
@@ -98,7 +100,7 @@ export default function TakeContact() {
                   </span>
                 </Field>
                 <Field idx={3} label="Project Brief" wide>
-                  <textarea name="Project Brief" required maxLength={5000} rows={6} placeholder="Tell us what’s on your mind." />
+                  <textarea name="Project Brief" defaultValue={state?.brief} required maxLength={5000} rows={6} placeholder="Tell us what’s on your mind." />
                 </Field>
               </div>
               {error && <p className="apl-error" role="alert">{error}</p>}

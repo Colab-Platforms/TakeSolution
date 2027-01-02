@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import useScrollFx from './useScrollFx';
 import { TakeIntelligence, TakeLoop } from './TakeStory';
 import { TakeDetails, TakeEcosystem, TakeLabTiles, TakePillars, TakeScience } from './TakeHome2';
-import { TakeHero, TakeWhatIf } from './TakeFirst';
+import { TakeWhatIf } from './TakeFirst';
 import { SECTIONS, hasLeftHome, scrollToSection } from './scrollToSection';
 import './take.css';
 
@@ -127,7 +127,7 @@ export default function TakeHome() {
   // opening or refreshing the home page always starts on the landing page, step 01
   useEffect(() => {
     if (window.location.hash) return;
-    // back from another page (Investors, Contact...): skip the "What If" intro and open on the video hero
+    // back from another page (Investors, Contact...): skip the "What If" intro and open on "Engineering The Future"
     if (hasLeftHome()) window.dispatchEvent(new Event('tk:skip-whatif'));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
@@ -141,9 +141,7 @@ export default function TakeHome() {
   return (
     <main className="tk" ref={root}>
       <TakeWhatIf />
-      <TakeHero />
-
-      {/* new home design (Figma "TAKE Limited - Home") from here down */}
+      {/* new home design (Figma "TAKE Limited - Home") from here down; the first section carries the header */}
       <TakeEcosystem />
       <TakeIntelligence />
       <TakeLoop />

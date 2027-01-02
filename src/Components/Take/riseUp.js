@@ -2,12 +2,12 @@ import { useEffect } from 'react';
 
 /* Everything marked data-reveal="up" fades in and rises into place as it scrolls into view (bottom to top),
    staggered by --i. Also covers content added later (switching tabs, Search). Phones and
-   "reduce motion" show everything at once, like the rest of the site. */
-export function useRiseUp(rootRef) {
+   "reduce motion" show everything at once, like the rest of the site (phones: true animates phones too). */
+export function useRiseUp(rootRef, { phones = false } = {}) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce), (max-width: 767px)').matches || !('IntersectionObserver' in window);
+    const still = window.matchMedia?.(`(prefers-reduced-motion: reduce)${phones ? '' : ', (max-width: 767px)'}`).matches || !('IntersectionObserver' in window);
     const show = (el) => el.classList.add('is-in');
     if (still) {
       root.querySelectorAll('[data-reveal]').forEach(show);
@@ -30,7 +30,7 @@ export function useRiseUp(rootRef) {
     const mo = new MutationObserver(watch);
     mo.observe(root, { childList: true, subtree: true });
     return () => { io.disconnect(); mo.disconnect(); root.classList.remove('fx-ready'); };
-  }, [rootRef]);
+  }, [rootRef, phones]);
 }
 
 export const rise = (i = 0) => ({ 'data-reveal': 'up', style: { '--i': i % 6 } });
