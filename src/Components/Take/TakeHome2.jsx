@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import TakeHeader from './TakeHeader';
 import './home2.css';
 
 /* New home page sections (Figma "TAKE Limited - Home", from the Engineering section down) */
@@ -13,11 +14,15 @@ const Check = () => (
 );
 
 /* ---------------------------------------------------------------- Engineering The Future Of Human Health */
-export function TakeEcosystem() {
+/* First page after the "What If" intro, so it carries the site header. overlay: the copy that grows out
+   of the "What If" pill (see TakeFirst.jsx), with the pill's picture on top until it has faded. */
+export function TakeEcosystem({ overlay = false, layerRef = null }) {
   return (
-    <section className="h2-eco">
+    <section className={`h2-eco ${overlay ? 'h2-eco-overlay' : 'tk-home-top'}`} ref={layerRef}>
+      <TakeHeader embedded />
+      {overlay && <img className="h2-eco-pill" src="/assets/take/whatif-pill-phone.webp" alt="" />}
       <div className="h2-eco-copy">
-        <h2 data-reveal="up">Engineering The Future<br />Of Human Health.</h2>
+        <h1 data-reveal="up">Engineering The Future<br />Of Human Health.</h1>
         <p data-reveal="up" style={{ '--i': 1 }}>Bringing together artificial intelligence, nutritional science and preventive healthcare to build a connected health ecosystem.</p>
         <a className="h2-btn-line" href="https://www.take.health/" target="_blank" rel="noopener noreferrer" data-reveal="up" style={{ '--i': 2 }}>
           <span>Explore Our Ecosystem</span><i><ArrowUp /></i>
@@ -25,8 +30,8 @@ export function TakeEcosystem() {
       </div>
       <div className="h2-eco-art">
         <div className="h2-eco-stage">
-          <img className="h2-eco-tank" src={v2('eco-tank.jpg')} alt="Man in a blue TAKE vest" loading="lazy" data-reveal="up" style={{ '--i': 1 }} />
-          <img className="h2-eco-cap" src={v2('eco-cap.jpg')} alt="Person in a TAKE cap" loading="lazy" data-reveal="up" style={{ '--i': 2 }} />
+          <img className="h2-eco-tank" src={v2('eco-tank.jpg')} alt="Man in a blue TAKE vest" data-reveal="up" style={{ '--i': 1 }} />
+          <img className="h2-eco-cap" src={v2('eco-cap.jpg')} alt="Person in a TAKE cap" data-reveal="up" style={{ '--i': 2 }} />
           {/* the health report drawn behind the photos */}
           <div className="h2-eco-doc" aria-hidden="true">
             <div className="h2-eco-sec" style={{ '--y': 0 }}>
@@ -65,7 +70,7 @@ export function TakeEcosystem() {
               <span className="h2-eco-r" style={{ '--y': 1.5 }}>Upload next report</span>
             </div>
           </div>
-          <img className="h2-eco-phone" src={v2('eco-phone.webp')} alt="Woman holding the TAKE app showing a health score of 86" loading="lazy" data-reveal="up" style={{ '--i': 3 }} />
+          <img className="h2-eco-phone" src={v2('eco-phone.webp')} alt="Woman holding the TAKE app showing a health score of 86" data-reveal="up" style={{ '--i': 3 }} />
           <div className="h2-eco-find" aria-hidden="true">
             <em>Key Findings</em>
             <table>

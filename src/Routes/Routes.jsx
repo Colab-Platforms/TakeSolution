@@ -26,6 +26,7 @@ import PrivacyPolicy from "../Pages/PrivacyPolicy";
 import TermsOfUse from "../Pages/TermsOfUse";
 import NotFound from "../Pages/NotFound";
 import Funding from "../Pages/Funding";
+import TakeLabs from "../Pages/TakeLabs";
 
 export const router = createBrowserRouter([
     {
@@ -117,6 +118,11 @@ export const router = createBrowserRouter([
           element: <NotFound></NotFound>,
         },                                                              
       ],
+    },
+    {
+      // TAKE Labs has its own header and footer, so it sits outside Main
+      path: '/take-labs',
+      element: <TakeLabs></TakeLabs>,
     },
     {
       path: 'home2',

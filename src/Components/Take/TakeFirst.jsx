@@ -2,57 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { TAKE_LOGO_PATH, TAKE_LOGO_VIEWBOX } from './takeLogoPath';
-import TakeHeader from './TakeHeader';
+import { TakeEcosystem } from './TakeHome2';
 
 const img = (n) => `/assets/take/${n}`;
-
-const FeatIcon = ({ name }) => <img src={img(`icon-${name}.png`)} alt="" draggable="false" />;
-
-const features = [
-  { icon: <FeatIcon name="family" />, t: 'Ageing, Rewritten.', d: "We're building a future where getting older doesn't mean getting weaker." },
-  { icon: <FeatIcon name="dna" />, t: 'Your Biology, Decoded.', d: 'Every report, meal and signal you track, turned into answers you can act on.' },
-  { icon: <FeatIcon name="heart" />, t: 'More Good Years.', d: 'One ecosystem built to keep you living better for longer.' },
-];
-
-export function TakeHero({ overlay = false, layerRef = null }) {
-  const root = useRef(null);
-  useEffect(() => {
-    const el = root.current;
-    if (overlay) { el?.classList.add('is-in'); return undefined; }
-    if (!el || !('IntersectionObserver' in window)) { el?.classList.add('is-in'); return undefined; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [overlay]);
-  return (
-    <section
-      className={`tk-hero2 ${overlay ? 'tk-hero2-overlay' : 'tk-hero2-main'}`}
-      ref={(el) => { root.current = el; if (layerRef) layerRef.current = el; }}
-    >
-      <TakeHeader embedded />
-      <img className="tk-hero2-video tk-hero2-photo" src={img('hero-phone.webp')} alt="" aria-hidden="true" draggable="false" />
-      <div className="tk-hero2-shade" aria-hidden="true" />
-
-      <h1 className="tk-hero2-title">
-        <span><span>Live Past the</span></span>
-        <span><span>Edge of Ageing.</span></span>
-      </h1>
-
-      <div className="tk-hero2-bottom">
-        <ul className="tk-hero2-feats">
-          {features.map((f) => (
-            <li key={f.t}><span className="tk-hero2-icon">{f.icon}</span><div><b>{f.t}</b><p>{f.d}</p></div></li>
-          ))}
-        </ul>
-        <div className="tk-hero2-cta">
-          <p><span><span>Your body holds the answers.</span></span><span><span>We help you see them.</span></span></p>
-          <Link to="/contact" className="tk-waitlist tk-waitlist-lg"><em className="tk-wl-text">Join the Waitlist</em><span><i className="bi bi-arrow-up-right" /></span></Link>
-        </div>
-      </div>
-
-    </section>
-  );
-}
 
 const steps = [
   ['Instant', 'What once took months, now happens in moments.'],
@@ -61,7 +13,7 @@ const steps = [
   ['Intelligent', 'Where your data tells your story, and changes the ending.'],
 ];
 const STEP_DEG = 30; // gap between numbers on the arc (measured from the design)
-const INTRO_MS = 1500; // how long the girl video takes to grow from the pill to full screen
+const INTRO_MS = 1500; // how long the picture in the pill takes to grow into the full first page
 const TICKS = Array.from({ length: 60 }, (_, i) => i * 6);
 
 export function TakeWhatIf() {
@@ -74,10 +26,10 @@ export function TakeWhatIf() {
   const opening = useRef(false); // the video-open animation has started (plays once)
 
 
-  /* Opening (as in the reference video): the small girl video in the pill grows into the
-     full-screen hero, then the page rests on the hero. */
-  /* Once the visitor has gone past "What If" into the video, the white numbers page is removed,
-     so scrolling back up stops at the video hero instead of returning to the dial. */
+  /* Opening: the small picture in the pill grows into the full-screen "Engineering The Future" page,
+     then the page rests there. */
+  /* Once the visitor has gone past "What If", the white numbers page is removed, so scrolling back up
+     stops at "Engineering The Future" instead of returning to the dial. */
   const hideWhatIf = useCallback(() => {
     const el = sec.current;
     if (!el || el.style.display === 'none') return;
@@ -94,7 +46,7 @@ export function TakeWhatIf() {
   }, [hideWhatIf]);
 
   const playIntro = useCallback(() => {
-    const hero = document.querySelector('.tk-hero2-main');
+    const hero = document.querySelector('.tk-home-top');
     if (!hero || opening.current) return;
     opening.current = true;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { hero.scrollIntoView(); return; }
@@ -106,24 +58,29 @@ export function TakeWhatIf() {
     if (!intro) return undefined;
     const el = layer.current;
     const box = pillBox.current;
-    const hero = document.querySelector('.tk-hero2-main');
+    const hero = document.querySelector('.tk-home-top');
     if (!el || !box || !hero) { setIntro(false); hero?.scrollIntoView(); return undefined; }
     const html = document.documentElement;
     html.style.overflow = 'hidden';
     const r = box.getBoundingClientRect();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const s = r.width / vw; // whole hero shrunk to the pill's width ...
+    const s = r.width / vw; // whole page shrunk to the pill's width ...
     const cut = Math.max(0, (vh - r.height / s) / 2); // ... and trimmed to the pill's height
     const rad = r.height / 2 / s;
     // ease-in-out (close to cubic-bezier(.76,0,.18,1))
     const ease = (p) => (p < 0.5 ? 8 * p ** 4 : 1 - (-2 * p + 2) ** 4 / 2);
     const lerp = (a, b, k) => a + (b - a) * k;
+    const photo = el.querySelector('.h2-eco-pill');
     const paint = (k) => {
       const sc = lerp(s, 1, k);
       const c = lerp(cut, 0, k);
       el.style.transform = `translate(${lerp(r.left, 0, k)}px, ${lerp(r.top - cut * s, 0, k)}px) scale(${sc})`;
       el.style.clipPath = `inset(${c}px 0px ${c}px 0px round ${lerp(rad, 0, k)}px)`;
+      // the pill's own picture fills the opening first, then fades into the page behind it
+      photo.style.top = `${c}px`;
+      photo.style.height = `${vh - 2 * c}px`;
+      photo.style.opacity = Math.max(0, 1 - k / 0.7);
     };
     paint(0);
     let raf = 0;
@@ -138,15 +95,10 @@ export function TakeWhatIf() {
     const finish = () => {
       if (done) return;
       done = true;
-      // hand over to the real hero: same picture, already played in, page parked on it
-      const ov = el.querySelector('video');
-      const main = hero.querySelector('video');
-      if (ov && main) { try { main.currentTime = ov.currentTime; } catch { /* not seekable yet */ } }
-      hero.classList.remove('is-in');
-      void hero.offsetWidth; // restart the text rise
-      hero.classList.add('is-in', 'tk-hero2-handover');
+      // hand over to the real page: its photos are already in place, its text rises in
+      hero.querySelectorAll('.h2-eco-art [data-reveal]').forEach((x) => { x.style.transition = 'none'; x.classList.add('is-in'); });
       html.style.overflow = '';
-      hideWhatIf(); // the white numbers page is done: the page now starts on the video hero
+      hideWhatIf(); // the white numbers page is done: the page now starts on "Engineering The Future"
       window.scrollTo({ top: hero.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
       setIntro(false);
     };
@@ -368,7 +320,7 @@ export function TakeWhatIf() {
       </span>
       </div>
 
-      {intro && createPortal(<div className="tk tk-intro"><TakeHero overlay layerRef={layer} /></div>, document.body)}
+      {intro && createPortal(<div className="tk tk-intro"><TakeEcosystem overlay layerRef={layer} /></div>, document.body)}
     </section>
   );
 }
