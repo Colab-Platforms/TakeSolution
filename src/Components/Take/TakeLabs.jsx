@@ -397,6 +397,14 @@ export default function TakeLabs() {
 
   const book = (name = '') => { setTest(name); jump('book'); };
 
+  /* "How it works": the photo of a step follows the mouse along its row, without leaving the list */
+  const followMouse = (e) => {
+    const list = e.currentTarget;
+    const box = list.getBoundingClientRect();
+    const half = list.querySelector('img').offsetWidth / 2;
+    list.style.setProperty('--x', `${Math.min(Math.max(e.clientX - box.left, half), box.width - half)}px`);
+  };
+
   return (
     <div className="lb fx-ready" ref={root}>
       <section className={`lb-hero ${play ? 'is-play' : ''}`} style={{ backgroundImage: `url(${A}hero.webp)` }}>
@@ -465,7 +473,7 @@ export default function TakeLabs() {
 
         <section className="lb-steps">
           <Head kicker="How it works" lines={['Book today.', 'Read it this', 'week.']} />
-          <ol>{STEPS.map(([n, t, img], k) => <li key={n} {...rise(0)}><span className="lb-mono">0{k + 1}</span><h3>{n}</h3><p>{t}</p><img src={`${A}${img}.webp`} alt="" width="720" height="900" loading="lazy" /></li>)}</ol>
+          <ol onPointerMove={followMouse}>{STEPS.map(([n, t, img], k) => <li key={n} {...rise(0)}><span className="lb-mono">0{k + 1}</span><h3>{n}</h3><p>{t}</p><img src={`${A}${img}.webp`} alt="" width="720" height="900" loading="lazy" /></li>)}</ol>
         </section>
 
         <section className="lb-handle">

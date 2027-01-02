@@ -226,13 +226,13 @@
 
 /* ---- how it works ---- */
 .lb-steps { padding: var(--gap) var(--pad) 0; }
-.lb-steps ol { margin-top: max(28px, calc(60 * var(--u))); }
-.lb-steps li { display: grid; grid-template-columns: calc(94 * var(--u)) calc(620 * var(--u)) 1fr; align-items: center; min-height: calc(86 * var(--u)); border-bottom: 1px solid var(--line); }
+.lb-steps ol { margin-top: max(28px, calc(88 * var(--u))); }
+.lb-steps li { display: grid; grid-template-columns: calc(94 * var(--u)) calc(642 * var(--u)) 1fr; align-items: center; min-height: calc(86 * var(--u)); border-bottom: 1px solid var(--line); }
 .lb-steps li:last-child { border: 0; }
 .lb-steps li > img { height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8.5% / 6.8%; }
 .lb .lb-steps li > span { color: #7b7d84; font-size: max(12px, calc(14 * var(--u))); padding-left: calc(14 * var(--u)); }
-.lb .lb-steps h3 { font-size: max(18px, calc(26 * var(--u))); line-height: 1.15; }
-.lb .lb-steps li p { color: var(--soft); font-size: max(15px, calc(17 * var(--u))); }
+.lb .lb-steps h3 { font-size: max(18px, calc(25 * var(--u))); line-height: 1.15; }
+.lb .lb-steps li p { color: var(--soft); font-size: max(15px, calc(18 * var(--u))); }
 
 /* mouse: the row under the pointer lights up, moves in a little and shows its picture over the list */
 @media (hover: hover) and (min-width: 768px) {
@@ -242,8 +242,7 @@
   .lb-steps li:hover { border-color: rgba(255, 255, 255, .28); }
   .lb-steps li:hover > :is(span, h3) { transform: translateX(calc(20 * var(--u))); }
   .lb-steps li:hover > p { transform: translateX(calc(10 * var(--u))); }
-  .lb-steps li > img { position: absolute; z-index: 2; left: calc(453 * var(--u)); top: 50%; width: max(170px, calc(240 * var(--u))); pointer-events: none; opacity: 0; transform: translateY(-44%) scale(.94); transition: opacity .35s ease, transform .6s var(--ease); }
-  .lb-steps li:is(:nth-child(1), :nth-child(4)) > img { left: calc(283 * var(--u)); }
+  .lb-steps li > img { position: absolute; z-index: 2; left: 0; top: 50%; translate: calc(var(--x, 50vw) - 50%) 0; width: max(170px, calc(240 * var(--u))); pointer-events: none; opacity: 0; transform: translateY(-44%) scale(.94); transition: opacity .35s ease, transform .6s var(--ease), translate .5s var(--ease); }
   .lb-steps li:hover > img { z-index: 3; opacity: 1; transform: translateY(-50%); }
 }
 /* touch tablets have no pointer: the pictures stay in the row */
@@ -318,6 +317,20 @@
 /* Windows draws this font heavier than the design: use the next lighter cut there for small text */
 .is-win .lb, .is-win .lb .lb-morning input { font-weight: 300; }
 .is-win .lb :is(.lb-book, .lb-card-act button, .lb-morning form button, .lb-gene-tabs button, .lb-card-top, .lb-say p, .lb-faq button, .lb-faq p) { font-weight: 400; }
+
+/* ---- desktop: every section fits in one screen ----
+   The design frame is 1440 x 863. One design pixel follows the window's width or its height, whichever is tighter,
+   and the content stays centred. The hero and the photos still fill the full width. */
+@media (min-width: 1100px) {
+  .lb { --u: min(calc(100vw / 1440), max(calc(100vh / 863), .66px)); --pad: calc(50% - 640 * var(--u)); }
+  .lb-hero { --u: calc(100vw / 1440); }
+  .lb-sample { min-height: min(44.2vw, 100vh); padding-inline: calc(50% - 660 * var(--u)); }
+  .lb-compare { padding-inline: calc(50% - 602 * var(--u)); }
+  .lb-compare tbody :is(td, th) { height: calc(88 * var(--u)); }
+  .lb-steps { padding-inline: calc(50% - 681 * var(--u)); }
+  /* links to these sections land on the heading, not on the empty space above it */
+  .lb :is(.lb-tests, .lb-dna, .lb-help) { scroll-margin-top: calc(20px - var(--gap)); }
+}
 
 /* ---- tablets ---- */
 @media (min-width: 768px) and (max-width: 1099px) {
