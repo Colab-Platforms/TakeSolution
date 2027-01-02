@@ -465,7 +465,7 @@ export default function TakeLabs() {
 
         <section className="lb-steps">
           <Head kicker="How it works" lines={['Book today.', 'Read it this', 'week.']} />
-          <ol>{STEPS.map(([n, t], k) => <li key={n} {...rise(0)}><span className="lb-mono">0{k + 1}</span><h3>{n}</h3><p>{t}</p></li>)}</ol>
+          <ol>{STEPS.map(([n, t, img], k) => <li key={n} {...rise(0)}><span className="lb-mono">0{k + 1}</span><h3>{n}</h3><p>{t}</p><img src={`${A}${img}.webp`} alt="" width="720" height="900" loading="lazy" /></li>)}</ol>
         </section>
 
         <section className="lb-handle">
